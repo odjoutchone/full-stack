@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Linear Ds- 
+        //1.Array - it stores mutiple data of differrent data types at the same
+
+        let inventory = ["laptop","smartphone","ipad","watch","iphone","xyz",123,434,56]
+        console.log(inventory[3]);// watch
+
+
+        //2.Object - to store collection of data - key value format
+
+        let customer= {
+            name:"Sylvester",
+            email:"sylvest@gmail.com",
+            phoneNo:43463,
+            country:"US"
+            
+        }
+        console.log(customer.email);
+                   //objname.keyname
+
+
+         //Stack: LIFO : LAST IN FIRST OUT
+         let plate = []    
+         plate.push("Plate 1")
+         plate.push("Plate 2")
+         plate.push("Plate 3")
+         
+         //LIFO
+         console.log(plate.pop()); //3
+         console.log(plate.pop()); //2
+
+
+         //Real life example
+         let browserhistrory = []
+         browserhistrory.push("instagram")
+         browserhistrory.push("youtibr")
+         browserhistrory.push("netflix")
+         browserhistrory.push("edureka")
+
+         //LIFO
+          console.log(browserhistrory.pop())
+
+
+          //QUEUE- FIFO : First in First Out
+          let counterline = []
+          counterline.push("person 1")
+          counterline.push("person 2")
+          counterline.push("person 3")
+          counterline.push("person 4")
+
+          //REMOVE DATA OR DELETE WITH FIFO
+          console.log(counterline.shift());
+          console.log(counterline)
+
+
+          //COUSTOMER SERVICE PORTAL
+          let supportQueue = []
+          supportQueue.push("Ticket 1 came from sylvester")
+          supportQueue.push("Ticket 2 came from customer2")
+          supportQueue.push("Ticket 3 came from customer3")
+          supportQueue.push("Ticket 4 came from customer4")
+          supportQueue.push("Ticket 5 came from customer5")
+
+          //FIFO
+          console.log(supportQueue.shift());
+          console.log(supportQueue.shift());
+          console.log(supportQueue)
+
+
+
+    </script>
+</body>
+</html>

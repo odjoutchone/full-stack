@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+
+        #mydiv{
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+            overflow: auto;
+            cursor: pointer;
+        }
+        .content{
+            height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="h1">Welcome</h1>
+    <p>Helllo guys Tom is HOLIDAY</p>
+    <button id="mybutton">Click me</button>
+    <input id="myinput" placeholder="Type something">
+
+    <div id="mydiv" style="border: 1px solid black;">
+          <div class="content" style="border: 2px dotted brown;">Scroll inside me</div>
+          
+    </div>
+
+
+    <script>
+
+         //select the element
+         const button = document.getElementById("mybutton");
+         const input = document.getElementById("myinput");
+         const div = document.querySelector("#mydiv");
+
+
+         //DEFINE THE FUNCTION - BUTTON
+         function handle(){
+            alert('Button is Clicked');
+         }
+         button.addEventListener('click',handle);
+
+         //DEFINE THE FUNCTION - MOUSEOVER
+         function handleMouseOver(){
+            const div = document.querySelector('#mydiv');
+             div.style.backgroundColor='yellow'
+         }
+         div.addEventListener('mouseover',handleMouseOver)
+
+           //DEFINE THE FUNCTION - MOUSEOUT
+           function handleMouseOut(){
+            const div = document.querySelector('#mydiv');
+             div.style.backgroundColor='green'
+         }
+         div.addEventListener('mouseout',handleMouseOut)
+
+
+         //DEFINE THE FUNCTION FOR- MOUSEUP
+
+         function handleScroll(){
+            console.log('Scrolled');
+         }
+         div.addEventListener('scroll',handleScroll)
+
+
+        //  function handleKeyPress(event){
+        //     console.log('Key Pressed :'  + event.key)
+        //  }
+        //  input.addEventListener('keypress',handleKeyPress);
+
+
+        //  function handleKeyUp(event){
+        //     console.log('Key Releasedd : '  + event.key);
+        //  }
+        //  input.addEventListener('keyup',handleKeyUp);
+
+
+        function handleChange(event){
+         console.log('Final Input of All the keys: ' + event.target.value);
+        }
+        input.addEventListener('change',handleChange);
+
+         
+
+    </script>
+</body>
+</html>
+
+

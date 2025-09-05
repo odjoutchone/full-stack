@@ -1,0 +1,107 @@
+import React from "react";
+
+function InlineStyleCard(){
+
+    const cardStyle = {
+        border:'2px solid black',
+        borderRadius:'10px',
+        padding:'20px',
+        width:'200px',
+        textAlign:'center',
+        backgroundColor:'#f9f9f9'
+    }
+
+
+    return(
+        <div style={cardStyle}>
+            <img src="https://th.bing.com/th/id/OIP._67P4Xhgd7YVlnfq8KUhzAHaHa?w=201&h=200&c=7&r=0&o=5&cb=iwc2&pid=1.7" />
+            <h2>Ayesha</h2>
+            <p>Web Developer</p>
+        </div>
+    )
+}
+
+export default InlineStyleCard
+
+
+
+
+----
+import React from "react";
+import "../ProfileCard.css"
+
+function CSSStyleCard(){
+// External css file
+    
+    return(
+        <div className="card">
+            <img src="https://th.bing.com/th/id/OIP.AlIScK6urTegkZ178dAAGgHaHa?w=173&h=180&c=7&r=0&o=5&cb=iwc2&pid=1.7" />
+            <h2>Sebastian</h2>
+            <p>UI/UX Developer</p>
+        </div>
+    )
+}
+
+export default CSSStyleCard
+
+
+.card{
+    border: 2px solid red;
+    border-radius: 10px;
+    padding: 20px;
+    width: 200px;
+    text-align: center;
+    color: blue;
+    background-color: #f0f0f0;
+}
+
+
+------
+
+import React from "react";
+import styles from "./ProfileCard.module.css"
+
+function CSSModuleStyleCard(){
+// External css file
+    
+    return(
+        <div className={styles.container}>
+            <img src="https://th.bing.com/th/id/OIP.UbrXgRODY_fcKCmn33VIfQHaHa?w=201&h=200&c=7&r=0&o=5&cb=iwc2&pid=1.7" />
+            <h2>Priyanjali</h2>
+            <p>Backend Developer</p>
+        </div>
+    )
+}
+
+export default CSSModuleStyleCard
+
+
+.container{
+     border: 2px solid green;
+    border-radius: 10px;
+    padding: 20px;
+    width: 200px;
+    text-align: center;
+    color: red;
+    background-color: #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+
+import React from "react";
+import InlineStyleCard from "./components/ProfileCard";
+import CSSStyleCard from "./components/ProfileCard2";
+import CSSModuleStyleCard from "./components/ProfileCard3";
+
+function App(){
+  return(
+    <div style={{display:'flex',gap:'20px'}}>
+      <InlineStyleCard />
+      <CSSStyleCard />
+      <CSSModuleStyleCard />
+      
+    </div>
+  )
+}
+
+export default App

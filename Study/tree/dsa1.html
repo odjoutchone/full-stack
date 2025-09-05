@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //set- Box holding only unique data
+
+        //syntax new Set()
+
+        // let strciker = new Set()
+
+        // strciker.add("Unicorn")
+        // strciker.add("pokemon")
+        // strciker.add("Anime")
+        // strciker.add("Movies")
+        // strciker.add("Unicorn") // unique value
+
+        // //delete()
+        // strciker.delete("Anime")
+
+        // strciker.clear()
+
+        // console.log(strciker)
+
+
+
+        class TreeNode{
+            //represntatio of ree with help of class
+
+            constructor(value){
+                   this.value = value;
+                   this.children = []; //empty array of the node
+            }
+
+
+            //method- connection
+            addChild(childNode){
+                   //push - add the children in array
+                   this.children.push(childNode)
+            }
+        }
+
+        //Object
+        let grandparent = new TreeNode("grandparent-root node");
+        let parent1 = new TreeNode("Parent 1")
+        let parent2 = new TreeNode("parent 2")
+        let child1 = new TreeNode("child 1 ")
+        let child2 = new TreeNode("child 2")
+
+
+        //Connecting tree with method : - addChild
+
+        grandparent.addChild(parent1)
+        grandparent.addChild(parent2)
+
+        parent1.addChild(child1)
+        parent2.addChild(child2)
+
+
+        console.log(grandparent)
+        
+    </script>
+</body>
+</html>
+
+
+
+
+  class Node{  //Blueprint of a default node/box
+
+            constructor(title){
+              this.title = title; // title 1st part of node that is data
+              this.next = null;
+            }
+
+        }
+
+        //NOTE: Always create a object to acces the class or to use the class concept
+        //object are create always out of the class
+        // new classname - give this to a varible
+
+        let song1 = new Node("memories")
+        let song2 = new Node("Song 2")
+        let song3 = new Node("Song 3")
+
+        //connection- next
+        song1.next = song2
+        song2.next = song3
+
+        console.log(song1.next.title); //song 2
+        console.log(song2.next.title); // song 3
+        console.log(song3.next.title); //null

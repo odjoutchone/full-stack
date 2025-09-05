@@ -1,0 +1,76 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hash Table</h1>
+    <div id="output"></div>
+
+    <script>
+        //blueprint- HashTable
+        class HashTable{
+
+          constructor(){
+            this.table = new Array(127);
+
+            this.size = 0;
+          }
+
+          _hash(key){
+               let hash = 0;
+               for(let i=0; i<key.length; i++){
+
+                 hash+=key.charCodeAt(i)
+
+               } 
+               return hash % this.table.length
+
+          }
+
+          //set- to add data in key value
+          set(key,value){
+            const index = this._hash(key)
+      
+            this.table[index] = [key,value];
+            
+            this.size++
+          }
+
+
+
+          //Get- get the data
+          get(key){
+            const index = this._hash(key);
+
+            return this.table[index];
+          }
+    
+
+        }
+
+
+        //Creating the hash Table
+        const myMusicLibray = new HashTable()
+
+        myMusicLibray.set('Blinding Lights','The Weekend') 
+        myMusicLibray.set('Shape of you','Ed sheeran') 
+        myMusicLibray.set('Levitating','Dua Lipa') 
+
+        //Finding /serach
+        const shapeOfYOu = myMusicLibray.get('Shape of you')
+        const abc = myMusicLibray.get('Blinding Lights')
+
+        //Display the output in HTML
+    document.getElementById('output').innerHTML = `
+     <p>Shape of you:${shapeOfYOu} </p>
+     <p>Blinding lights : ${abc}</p>
+    `
+    </script>
+</body>
+</html>

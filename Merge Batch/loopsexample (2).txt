@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //step 1:
+        let movies= [
+
+           {name:"Avengers",price:250},
+           {name:"Inception",price:300},
+           {name:"Puspa",price:200},
+           {name:"Peaky Blinders",price:350},
+           {name:"Zootopia",price:200}
+
+        ];
+
+        //for loop - to display the data stored inside array
+        console.log("Availble Movies");
+
+        for(let i=0;i < movies.length;i++){
+              console.log((i+1) + "-" + movies[i].name + "-" + movies[i].price)
+        }
+
+        //step 3 : selecting the movies
+        let selectedMovies = [0,2]
+
+        //step4:bil
+        let totalPrice =0;
+        let index = 0;
+
+        while(index < selectedMovies.length){
+            totalPrice +=movies[selectedMovies[index]].price;
+            index++
+        }
+
+
+        //step 5:apply the s\dicount
+
+        let discount = 0;
+        let isMember = true
+
+        do{
+            if(totalPrice>500 && isMember){
+                discount = totalPrice*0.15;
+                console.log("membership discount applied:15%")
+            }
+            else if(totalPrice>500){
+                discount = totalPrice*0.10;
+                console.log("membership discount applied:10%")
+
+            }
+            else{
+                console.log("no discount")
+            }
+
+
+        }while(false);
+
+
+        //step 6: bill
+        let finalPrice = totalPrice-discount;
+        console.log("total price before discount:" + totalPrice)
+        console.log("Final price " +finalPrice);
+
+
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // console.log("1")
+        // console.log("2")
+        // console.log("3")
+        // console.log("4")
+
+        // for(i=10;i>=1;i--){
+        //     console.log("Heeloo " + i);
+        // }
+
+
+        //while loop
+        // let i=0;
+        // while(i<=5){   
+        //     console.log(i)
+        //     i++;
+        // }
+
+        //Do while Loops
+
+        // let num=1
+        // do{
+        //     console.log(num);
+        //     num++;
+        // }while(num<=5)
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+       //switch statment - chnage from one case to anoher
+
+       let day = 14;
+
+       switch(day){
+
+        case 1:
+            console.log("Monday")
+            break;  //break means to stop the code and come out of swtich
+
+        case 2:
+            console.log("Tuesday")   
+            break;
+            
+        case 3:
+            console.log("wednesday") 
+            break;
+            
+        case 4:
+            console.log("Thursday")
+            break;
+
+        case 5:
+            console.log("Friday")  
+            break;  
+        
+        case 6:
+            console.log("SATURday")   
+            break;
+         
+        case 7:
+            console.log("sunday");
+            break;
+
+        default:
+            console.log("Invalid day");  
+
+       }
+
+
+
+
+        </script>
+</body>
+</html>

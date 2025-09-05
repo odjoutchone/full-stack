@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //To do list
+        tasks= ["Buy Grocies","Finish Workout","Clean","School/office","Walk"]
+        //index no starts with 0
+
+        //ADD A data
+        tasks.push("Sleep");   //end of the array
+        tasks.unshift("Morning Yoga");  //BEGINNING OF ARRAY
+
+
+        //remove the data
+        tasks.pop();  //end
+        tasks.shift();  //begging
+
+        //Slice-- To break or divide
+        let ImpTask = tasks.slice(1,4);  //(starting Index,Ending Index-1)
+        
+         //console.log(ImpTask)
+
+
+        //ADD THE DATA IN MIDDLE OF ARRAY/BETWEEN
+        
+        //SPLICE --  1 - Replace the old data   and   0 - NOt replace the old data
+        tasks.splice(2,0,"New Task")
+        console.log(tasks);
+
+
+        // ForEach- loop To fetch the indivdiual data inside array
+
+        //For each - Call the function for each item/data inside array
+
+        // tasks.forEach(function(somevariable){
+        //     console.log(somevariable)
+        // })
+
+
+        //MAPPING/Map- create a new Array by Transforming each item in the orginal Array
+        let ImportantTask = tasks.map(function(task){
+            return "Priority :"  + task
+        })
+        console.log(ImportantTask)
+
+    </script>
+</body>
+</html>
+
+
+
+

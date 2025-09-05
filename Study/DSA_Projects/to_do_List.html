@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container{
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        h1{            
+            text-align: center;
+            color: #333;
+        }
+        .input-section{
+            display: flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        input{
+            
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+
+        }
+
+        button{
+            
+            padding: 10px 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #5c67f2;
+            color: white;
+            transition: 0.3s ease;
+
+        }
+
+        
+        button:hover{
+            background-color: #3d4ae3;
+        }
+
+        #todoList{
+            list-style: none;
+            padding: 0;
+        }
+
+        #todoList li{
+            background: #eef2ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SCHEDULE</h1>
+        <div class="input-section">
+            <input type="text" id="taskName" placeholder="Task Name">
+            <input type="number" id="taskPriority" placeholder="Priority">
+            <button onclick="addTask()">Add</button>
+            <button onclick="removeTask()">Remove (FIRST)</button>
+        </div>
+
+        <div class="actions">
+            <input type="text" id="searchTask" placeholder="Search Task ">>
+            <button onclick="searchTask()">search</button>
+            <button onclick="sortByName()">sort Task</button>
+            <button onclick="sortByPriority()">sort Priority</button>
+            <button onclick="resetschedule()">reset</button>
+        </div>
+        <u1 id="schedulelist"></u1>
+    </div>
+
+    <script>
+        let schedule = [];
+        function renderschedule(){
+            const list=document.getElementById("schedulelist");
+            list.innerHTML ="" ;
+
+            schedule.forEach(task=>{
+            const li = document.createElement("li");
+            li.innerHTML = `${task.name} -- ${task.priority}`;
+            list.appendChild(li);
+          })
+        }
+
+        function addTask(){
+            const name = document.getElementById("taskName").value;
+            const priority = parseFloat(document.getElementById("taskPriority").value);
+
+            if(!name || isNaN(priority)){
+                alert("Please enter valid name and priority");
+                return;
+            }
+                        
+            schedule.push({name, priority})
+            renderschedule();
+
+            document.getElementById("taskName").value=""
+            document.getElementById("taskPriority").value=""
+            
+        }
+
+        function removeTask(){
+            if(schedule.length === 0){
+                alert("schedule is empty!")
+                return;
+            }
+            schedule.shift();
+            renderschedule(); 
+        }
+
+
+        function searchTask(){
+            const query = document.getElementById("searchTask").value.toLowerCase();
+            const found = schedule.find(task=> task.name.toLowerCase() === query);
+
+            if(found){
+                alert(`Found : ${found.name} --- ${found.priority}`)
+            }else{
+                alert("Task not found in schedule")
+            }
+        }
+
+       function sortByName(){
+        //use javascript in built - sort()
+        schedule.sort((a,b)=>{
+            return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+        });
+        renderschedule()
+       }
+
+       function sortByPriority(){
+        schedule.sort((a,b)=>a.priority - b.priority);
+        renderschedule();
+       }       
+        function resetschedule(){
+            schedule = []
+            renderschedule()
+        }       
+    </script>
+</body>
+</html>

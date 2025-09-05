@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Cookies - store small amount of data
+        //Cookies are temporary comes with expiry date
+
+        //set a cookie
+        // document.cookie= "username=Alex;expires=Fri,31 Dec 2026 12:00:00 UTC;"
+        // document.cookie=  "email=abc@gmail.com;expires=Tue,08 April 2025 12:00:00 UTC"
+
+        // //get a cookie
+        // let cookies = document.cookie
+        // console.log(cookies);
+
+
+
+        //local storage- no expiry
+        //          //setItem- add the data in key n valye pair
+    //     localStorage.setItem("cartItem","IPHONNNEEE")
+    //     localStorage.setItem("greetings","Hello learners")
+
+
+    //    // localStorage.removeItem("greetings")
+
+    //   // localStorage.clear()
+
+
+
+         //session storage-  it saves for particular session or close the website 
+         sessionStorage.setItem('cart','item1,item2,item2,item3')
+         let cart = sessionStorage.getItem('cart')
+         console.log(cart)
+    </script>
+
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // class Toy{
+        //     constructor(type){
+        //       this.type = type;
+        //     }
+  
+        //     //method can be created
+
+        // }
+        //  //new keyword creata object to access the class property
+        // let myToy = new Toy("Robot")
+        // console.log(myToy.type);
+
+
+
+        class Toy{
+
+
+            constructor(name){
+                this.name = name
+            }
+
+            show(type){
+                console.log(this.name); 
+                console.log(type); 
+            }
+        }
+
+        let myToy = new Toy("Car")
+            myToy.show("Robot")
+
+
+    </script>
+</body>
+</html>

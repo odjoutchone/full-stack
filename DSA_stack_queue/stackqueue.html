@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Linear DATA type
+        //Array: it stores mutiple data from diff data type
+
+        let inventory = ["smartPhone","laptop","tee shirt","iphone",123,345,567]
+        console.log(inventory[3]);
+
+        //Object: Collection of data - key:value pair
+
+
+        let empolyee1 = {
+            name:"Ruchi",
+            email:"ruchi@gmail.com",
+            phoneno:34253252,
+            country:"India"
+        }
+        console.log(empolyee1.country)
+
+
+        //STACK:pile of books / aaray concept
+       //LIFO : last in fist out
+
+    //    let table=[]
+
+    //    //how to add the data in stack
+    //    table.push("Plate 1")
+    //    table.push("plate 2")
+    //    table.push("plate 3")
+
+    //    //LIFO
+
+    //     console.log(table.pop())
+    //     console.log(table.pop())
+
+
+    //QUEUE : FIFO First in Firsr out
+
+    // let counterLine = []
+    // counterLine.push("Ruchi")
+    // counterLine.push("Suguna")
+    // counterLine.push("gaurav")
+    // counterLine.push("Geetnjali")
+
+    // //FIFO
+    // console.log(counterLine.shift())
+    // console.log(counterLine.shift())
+
+
+    //CUSTOMER SERVICE PORTAL
+
+    //  let supportQueue = []
+    //  supportQueue.push("Ticket 1 from Addo")
+    //  supportQueue.push("Ticket 2 from sebastian")
+    //  supportQueue.push("Ticket  3 from vikash")
+    //  supportQueue.push("Ticket  4 from gaurav")
+    //  supportQueue.push("Ticket  5 from sandhita")
+
+    //  //FIFO
+    //  console.log(supportQueue.shift())
+    //  console.log(supportQueue.shift())
+    //  console.log(supportQueue.shift())
+
+
+    //LINKED LLST - NODE(box) it is divide into 2 parts i.e DATA and NEXt
+
+    //Step 1 : Create a Node / Blue print
+
+    class Node{
+           constructor(data){
+              this.data = data;  
+              this.next = null;
+              
+           }
+    }
+
+    //Object is used in class concept
+    // new classname
+
+    let node1 = new Node("Box 1")
+
+    let node2 = new Node("Box 2")
+
+    let node3 = new Node("Box 3")
+
+    //connection
+    node1.next = node2
+    node2.next = node3
+   // node3.next = null
+
+   console.log(node1.next.data);
+   console.log(node2.next.data);
+
+
+
+
+        </script>
+</body>
+</html>

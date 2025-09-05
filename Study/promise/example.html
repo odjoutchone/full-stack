@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .piano{
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .key{
+            width: 60px;
+            height: 200px;
+            margin: 5px;
+            background: white;
+            border: 2px solid black;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .active { background: lightblue;}
+    </style>
+</head>
+<body>
+    <h1>Virtual Piano - Press Keys A S D F G H J</h1>
+    <div class="piano">
+       <div class="key" data-key="A">A</div>
+       <div class="key" data-key="S">S</div>
+       <div class="key" data-key="D">D</div>
+       <div class="key" data-key="F">F</div>
+       <div class="key" data-key="G">G</div>
+       <div class="key" data-key="H">H</div>
+       <div class="key" data-key="J">J</div>
+
+    </div>
+
+
+    <script>
+        //Object to store sound audio files
+
+        let sounds={
+            A: new Audio("https://www.soundjay.com/buttons/sounds/button-7.mp3"),
+            S: new Audio("https://www.soundjay.com/buttons/sounds/button-8.mp3"),
+            D: new Audio("https://www.soundjay.com/buttons/sounds/button-09a.mp3"),
+            F: new Audio("https://www.soundjay.com/buttons/sounds/button-10.mp3"),
+            G: new Audio("https://www.soundjay.com/buttons/sounds/button-11.mp3"),
+            H: new Audio("https://www.soundjay.com/buttons/sounds/button-12.mp3"),
+            J:new Audio("https://www.soundjay.com/buttons/sounds/button-13.mp3"),
+        };
+
+        //Function to play sound and  $ highlight key
+        function playSound(event){
+            
+            let key = event.key.toUpperCase();  //convert to uppercase
+            let keyDiv = document.querySelector(`.key[data-key="${key}"]`);
+
+
+            if(keyDiv && sounds[key]){
+                sounds[key].currentTime = 0; //Reset sound
+                sounds[key].play();   //play sound
+                keyDiv.classList.add("active"); //Highlght Key
+            }
+
+        }
+
+        //function remove highligt
+
+        function removeHighlight(event){
+            let key = event.key.toUpperCase();
+            let keyDiv = document.querySelector(`.key[data-key="${key}"]`)
+            if (keyDiv) keyDiv.classList.remove("active");
+        }
+
+        //event listner
+        document.addEventListener("keydown",playSound);
+        document.addEventListener("keyup",removeHighlight);
+    </script>
+</body>
+</html>

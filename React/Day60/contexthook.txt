@@ -1,0 +1,73 @@
+import { createContext , useState } from "react";
+
+//1. Create a Theme Context
+export  const ThemeContext = createContext()
+
+//2. Create a provider Component
+
+export const ThemeProvider =  ( {children})=>{
+
+   const [theme,setTheme] = useState("light")
+
+
+   //3. Function to toggle between light and dark them
+   const toggleTheme = ()=>{
+      setTheme( (prevTheme)=> (prevTheme === "light" ? "dark" : "light")     )
+   };
+
+return(
+    <ThemeContext.Provider value={{ theme ,  toggleTheme}}>
+       {children}
+     </ThemeContext.Provider>   
+)
+
+ }
+
+
+------------------
+
+main.jsx
+
+
+import React from "react"
+import ReactDOM from "react-dom/client" 
+import App from "./App"
+import { ThemeProvider } from "./ThemeContext"
+
+ ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
+  </React.StrictMode>,
+)
+
+----------------------------
+
+app.jsx
+
+import React ,{useContext} from "react";
+import { ThemeContext } from "./ThemeContext";
+
+const App = ()=>{
+
+     //1. Get the theme and toggleTheme  from from ThemeContext
+     const {theme,toggleTheme} = useContext(ThemeContext)
+
+  return(
+    <div style={ {
+      background: theme === "light" ? "#fff" : "#333",
+      color: theme === "light" ? "#000" : "#fff",
+      height:"100vh",
+      display:"flex",
+      flexDirection:"column",
+      alignItems:"center",
+      justifyContent:"center"
+    }}>
+      <h1>{theme === "light" ? "Light Mode" : "Dark Mode"}</h1>
+      <button onClick={ toggleTheme }>Toggle Theme</button>
+    </div>
+  )
+}
+
+export default App;

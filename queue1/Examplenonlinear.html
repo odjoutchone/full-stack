@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            background-color: #fdf6ec;
+            margin: 0;
+            padding: 2 rem;
+
+        }
+
+        h1{
+            color: #d35400;
+        }
+
+        .controls button{
+          padding: 10px 20px;
+          font-size: 18px;
+          margin: 10px;
+          cursor: pointer;
+          background-color: #ffb347;
+          border: none;
+          border-radius: 10px;
+          transition: 0.2s;
+        }
+
+        .controls button:hover{
+            background-color: #ffa500;
+        }
+
+        #queue-container{
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            min-height: 100px;
+        }
+
+        .customer {
+            font-size: 40px;
+            transition: transform 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <h1>Burger Queue Simlulator</h1>
+
+    <div class="controls">
+        <button onclick="addCustomer()">➕ Add Customer</button>
+        <button onclick="serverCustomer()">✅Serve Customer</button>
+        <button id="b1" onclick="toggleAutoServe()">Auto-Serve: Start</button>
+    </div>
+
+    <div id="queue-container"></div>
+
+    <script>
+        let queue=[];
+        const queueContainer = document.getElementById("queue-container");
+
+        //List of fun emoji characters
+        const customerEmojis = ['👧','🧑','🤵','🤱','👩‍🍳','🎅'];
+
+        function getRandomCustomer(){
+            return customerEmojis[Math.floor(Math.random() * customerEmojis.length )]
+
+        }
+
+
+        function renderQueue(){   //display customer in queue
+            queueContainer.innerHTML = '';
+            queue.forEach((customer,index)=>{
+            const div = document.createElement('div');
+            div.className='customer'  
+            div.innerText = customer;
+            queueContainer.appendChild(div)
+
+            });            
+
+        }
+
+        function addCustomer(){
+            const newCustomer = getRandomCustomer();
+            queue.push(newCustomer)
+            renderQueue()
+        }
+
+        function serverCustomer(){
+            if(queue.length === 0){
+                alert("No customer to serve")
+                return;
+            }
+           
+
+            const firstCustomer = queueContainer.children[0];
+            firstCustomer.style.transform =" translateY(-50px)";
+            firstCustomer.style.opacity = 0
+       
+
+        //Timer- person
+        setTimeout(()=>{
+          queue.shift();  //remove the first the data or customer
+          renderQueue();
+
+        },1000);
+
+    }
+
+
+
+
+    let autoServe = false
+    let autoServeInternal = null;
+    const autoServeButton = document.getElementById("b1")
+
+    function toggleAutoServe(){
+        autoServe = !autoServe
+
+        if(autoServe){
+            autoServe.textContent = "Aut0 serve stop"
+
+            autoServeInternal = setInterval(() => {
+                serverCustomer();
+            }, 5000);
+        }else{
+            autoServeButton.textContent="Auto serve start";
+            clearInterval(autoServeInternal)
+        }
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>Random Planet Image</h1>
+     <button onclick="fetchPlanetImage()">Get Planet Image</button>
+     <br><br>
+     <img id="planetImage" src="" alt="Planet will appear" width="300">
+
+
+
+    <script>
+
+      function fetchPlanetImage(){
+        //Step 1: fetch the API the data
+          fetch("https://api.nasa.gov/planetary/apod?api_key=4jhhs2AecKhcYz95V2wE8XXw2qThq9SIVAT5bfBJ")
+
+          .then(response=>response.json())
+          .then(data=>{
+            document.getElementById("planetImage").src= data.url;
+            
+          })
+
+          .catch(error=>console.log("Error:",error))
+
+      }
+    </script>
+</body>
+</html>

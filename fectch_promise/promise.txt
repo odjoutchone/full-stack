@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Promise is a commitment
+        //Promise has two factor Resolve-success , Rejected-failed
+              //synatx     new Promise(function(resolve,reject))
+
+        let myPromise = new Promise(function(resolve,reject){
+        //new keyword help us to create Promise as object
+
+              if(/*condition */true){
+                   resolve("sucess")
+              }
+              else{
+                reject("Failed")
+              }
+        })
+
+        //METHODS TO GET OUTPUT FOR PROMISE
+
+         myPromise
+        .then(message=>{   //.then() which gives the op for resolve
+            console.log(message)
+        })   
+        .catch(error=>{
+            console.log(error)
+        })   //.catch() whic gives op for rejected part
+
+        console.log("Doing other things");
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        setTimeout(function(){
+            console.log("step 1")
+            setTimeout(function(){
+                console.log("step 2")
+                setTimeout(function(){
+                    console.log("step 3")
+                    setTimeout(function(){
+                        console.log("step 4")
+                    },1000)  
+                },1000)
+            },1000)
+        },1000)
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function orderPizza(){
+            return new Promise((resolve,reject)=>{  //arrow function
+
+                 let PizzaReady=false;
+
+                setTimeout(()=>{
+                    if(abc){
+                        resolve("pizza is here")
+                    }
+                    else{
+                        reject("pizza delivery failed")
+                    }
+                },8000)
+            });
+
+        }
+        orderPizza()
+        .then(message=>{
+            console.log(message)
+        })
+        .catch(error=>{
+            console.log(error)
+        })
+
+
+        function myFun(){
+            return console.log(2+2);
+        }
+        myFun()
+
+        console.log("Doing my assigngment")
+
+    </script>
+</body>
+</html>

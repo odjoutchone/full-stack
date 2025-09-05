@@ -1,0 +1,98 @@
+import React from "react";
+import { BrowserRouter,Routes,Route,Link } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Product from "./pages/Products";
+import Profile from "./pages/Profile";
+import Order from "./pages/Order";
+import NotFound from "./pages/NotFound";
+import ProfileSettings from "./pages/ProfileSetting";
+
+function App(){
+return(
+<BrowserRouter>
+
+  <nav>
+    <Link to="/">Home</Link>
+    <Link to="/products">Products</Link>
+    <Link to="/profile">Profile</Link>
+    <Link to="/order/456">Order #123</Link>
+  </nav>
+
+
+<Routes>
+  <Route path="/" element={<Home />} />
+   <Route path="/products" element={<Product />} />
+
+
+    <Route path="/profile" element={<Profile />}>
+    <Route path="setting" element={<ProfileSettings />} />
+    </Route>
+
+
+     <Route path="/order/:orderId" element={<Order />} />
+
+     <Route path="*"  element={<NotFound />}  /> 
+</Routes>
+
+</BrowserRouter>
+)
+}
+export default App;
+
+
+------pages
+function Home(){
+    return <h2>Welcome to ShopEasy</h2>
+}
+
+export default Home;
+
+
+---------------
+
+function Product(){
+    return <h2>Browser our product</h2>
+}
+
+export default Product;
+
+---------
+
+
+import { Link,Outlet } from "react-router-dom";
+
+function Profile(){
+    return (
+        <div>
+            <h2>User Profile</h2>
+            <nav>
+                <Link to="setting">Go to setting</Link>
+            </nav>
+
+
+            <Outlet />
+        </div>
+    )
+}
+
+export default Profile;
+
+
+----
+
+function ProfileSettings(){
+    return <h3>Profile Setting Page</h3>
+}
+
+export default ProfileSettings;
+
+
+
+-----------
+
+
+function NotFound(){
+    return <h2>404 - Page Not found</h2>
+}
+export default NotFound;

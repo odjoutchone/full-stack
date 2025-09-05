@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- STATIC-DEFAULT CANNOT CHNAGE THE POSTION -->
+    <!-- <div>first1</div>
+    <div>second</div> -->
+
+<!-- 1.Static
+    <div style="position: static;">first1</div>
+    <div style="position: static;">second</div> -->
+
+
+    <!-- 2.RElATIVE- MOVE THE ELEMENT/TAG IN LEFT,RIGHT,TOP,BOTTOM -->
+     <div style="position: relative; top: 200px; left:100px; background-color: rgb(128, 240, 141);">
+        I am moved down(top:200px) and right(left:100px)
+    </div>
+    <!-- 3.ABSOULTE--  -->
+
+     <div style="position: relative; background-color: lightgray; height: 100px;">
+     PARENT ELEMENT _ RELATIVE
+     </div>
+
+        <div style="position: absolute; top:40px;  left: 90px; background-color: red;">
+        I am child(abosulte)
+        </div>
+
+        
+        <div style="position: absolute; top:100px;  right:50px; background-color: blue;">
+            I am child2(abosulte)
+        </div>
+   
+  
+     <!-- 4.FIXED - NO CHANGE - FIXED TO THAT PLACE - even when we scrolled -->
+
+     <div style="position: fixed; top:0; left:0; background-color: blue; width: 100%;">
+        I am fixed at top of the screen
+     </div>
+
+   <div style="background-color: lightcoral; height: 1500px;">Scroll down to see the effect</div> -->
+
+
+
+   <!-- 5.STICKY--- COMBINATION OF RELATIVE(move) AND FIXED(cannot move)
+   -it acts like realtive until it reached to specific point- fixed -->
+
+   <div >Hii</div>
+   <div >Hii</div>
+   <div >Hii</div>
+
+   <div style="position: sticky; top:0; background-color: brown; width: 100%; padding: 10px;">
+    I will be sticky to top when i reach top:0
+   </div>
+
+   <div style="height: 1500px; background-color: lightblue;">Scroll down to see effect</div>
+
+</body>
+</html>

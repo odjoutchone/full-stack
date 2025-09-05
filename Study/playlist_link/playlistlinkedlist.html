@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(to right, #8360c3,#2ebf91);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container{
+            max-width: 600px;
+            margin: auto;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px #fff;
+
+        }
+
+        .input-area{
+            margin-bottom: 20px;
+        }
+
+        input{
+            padding: 10px;
+            width: 60%;
+            border-radius: 10px;
+            border: none;
+        }
+
+        button{
+            padding: 10px;
+            margin-left: 10px;
+            border-radius: 10px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        #playlistDisplay{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap:10px;
+        }
+
+        .song-node{
+            padding: 10px 15px;
+            background: #fff;
+            color: #333;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .song-node::after{
+            content: "-";
+            position: absolute;
+            right: -20px;
+            top:50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 24px;
+        }
+
+        .song-node:last-child::after{
+            content: "";
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Itunes🎶</h1>
+        <div class="input-area">
+           <input type="text" id="songInput" placeholder="Enter Song Name">
+           <button onclick="addSong()">Add Song</button>
+           <button onclick="playNext()">Play Next</button>
+        </div>
+        <h2>🎧Now Playing:</h2>
+        <div id="nowPlaying">No song playing yet</div>
+
+        <h2>PlayList:</h2>
+        <div id="playlistDisplay"></div>
+    </div>
+
+    <script>
+        //Node structure
+        class SongNode{
+
+            constructor(name){
+              this.name=name;
+              this.next=null;
+            }
+        }
+
+
+        //class SingleLinked Logic
+
+        class PlayList{
+
+            constructor(){
+                this.head=null;
+                this.current=null
+            }
+
+
+            addSong(name){
+                //new Node
+                const newSong = new SongNode(name);
+
+                if(!this.head){
+                    this.head = newSong;
+                    this.current = this.head
+                } else{
+                    let temp = this.head
+                     while(temp.next){
+                        temp = temp.next;
+                     }
+                     temp.next = newSong;
+
+                }
+
+            }
+
+
+            //Play Next-
+           playNext(){
+               
+            if(this.current && this.current.next){
+                this.current = this.current.next
+                return this.current.name
+            } else if(this.current){   //last song
+                return "End of the Playlist"
+            } else{
+                return "No song to play"
+            }
+             
+           }
+
+
+           getCurrentSong(){
+            return this.current ? this.current.name : "No song playing yet";
+           }
+
+           getAllsongs(){
+                 const songs = []
+                 let temp = this.head;
+                 while(temp){
+                    songs.push(temp.name);
+                    temp =temp.next;
+                 }
+                 return songs
+           }
+        }
+
+
+        const myPlaylist = new PlayList()
+
+        //DOM MANIPULATION
+        function addSong(){
+           const songInput =document.getElementById("songInput")
+           const songName = songInput.value.trim();
+
+           if(songName){
+            myPlaylist.addSong(songName)
+            songInput.value = ""
+            updatePlayListDisplay()
+           }
+        }
+
+
+        function playNext(){
+            const next = myPlaylist.playNext()
+            document.getElementById("nowPlaying").textContent = next
+            updatePlayListDisplay()
+        }
+
+        function updatePlayListDisplay(){
+            const songs = myPlaylist.getAllsongs()
+           const display = document.getElementById("playlistDisplay")
+           display.innerHTML = ""
+
+            songs.forEach((name)=>{
+                    const nodeDiv = document.createElement("div")
+                    nodeDiv.className = "song-node";
+                    nodeDiv.textContent = name;
+                    display.appendChild(nodeDiv)
+            });
+        }
+    </script>
+</body>
+</html>

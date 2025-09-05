@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // var a=30
+        // var b=20
+
+        // const p =a>b? "A is greater":"B is greater"
+        // console.log(p)
+
+
+        var a=30
+        var b=20
+
+        // const p =a>y? "A is greater":"B is greater"
+        debugger;
+        console.log(p)
+
+        </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Normal function
+        // function mul(a,b){
+        //     return a*b;
+            
+        // }
+        // console.log(mul(2,6))
+
+
+        // function curry - more than 1 function inside main func
+
+        function mutiply(a){
+            return function(b){
+                return function(c){
+                    return a*b+c;
+                }
+                
+            }
+        }
+        
+        console.log(mutiply(2)(5)(2))
+    </script>
+</body>
+</html>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //     let person={
+    //         name:"Alex",
+    //         greet:function(age,city){
+    //                 console.log("hello " + this.name +"The age" + age + "i an from " + city)
+    //         }
+    //     }
+    //    // person.greet()
+
+    //    let anotherperson={
+    //     name:"edward"
+    //    }
+
+    //    //syntax of call method
+    //    person.greet.call(anotherperson,23,"xYZ")
+
+
+
+
+
+       //Apply method
+
+    //    let person={
+    //         name:"Alex",
+    //         greet:function(age,city){
+    //                 console.log("hello " + this.name +"The age" + age + "i an from " + city)
+    //         }
+    //     }
+    //    // person.greet()
+
+    //    let anotherperson={
+    //     name:"edward"
+    //    }
+
+    //    //syntax of appl method - pass the argument value in array
+    //    person.greet.apply(anotherperson,[23 ,"XYZ"])
+
+
+
+
+    let person={
+            name:"Alex",
+            greet:function(age,city){
+                    console.log("hello " + this.name +"The age" + age + "i an from " + city)
+            }
+        }
+       // person.greet()
+
+       let anotherperson={
+        name:"edward"
+       }
+
+       //syntax of bind method
+       //using bind method we have tp create a varible ,call the variable as function
+    let abc = person.greet.bind(anotherperson,23,"pqr")
+    abc()
+
+    </script>
+</body>
+</html>

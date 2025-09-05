@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let myPromise = new Promise((resolve,reject)=>{
+
+            setTimeout(()=>{
+                resolve(5)
+            },1000)
+
+        });
+        myPromise   //calling variale to start promise
+
+       // result=()=>{}
+
+        .then(result=>{
+            console.log(result); ///print - 5
+            return result*2;    //result * 2 == 10
+        })
+
+        .then(result=>{
+            console.log(result);   //print - 10
+            return result+2;   //result + 2 = 12
+        })
+
+
+        .then(result=>{      
+            console.log(result);  //print 12
+           
+        })
+
+
+    </script>
+</body>
+</html>

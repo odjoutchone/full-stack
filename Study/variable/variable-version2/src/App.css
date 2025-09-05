@@ -1,0 +1,45 @@
+
+.container{
+  text-align: center;
+  padding: 30px;
+  font-family: sans-serif;
+}
+
+.patient-card{
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px auto;
+  width: 300px;
+  box-shadow:  0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+status{
+  font-size: 20px;
+  margin: 20px 0;
+
+}
+
+.normal{
+  color: green;
+}
+
+.high{
+  color: red;
+  font-weight: bold;
+}
+
+button{
+  background-color: #007bff;
+  color: white;
+  font-size: 16px;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover{
+  background-color: #0056b3;
+}
+

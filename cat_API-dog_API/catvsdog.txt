@@ -1,0 +1,42 @@
+const express = require('express'); 
+const axios = require('axios');   //replacement of fetch- to fetch the data from API
+
+const app = express();
+
+const PORT = 3300;
+
+
+const CAT_API = 'https://api.thecatapi.com/v1/images/search';
+const DOG_API = 'https://dog.ceo/api/breeds/image/random';
+
+//GET
+
+app.get('/cat-vs-dog', async(req,res)=>{
+
+
+      try{
+
+          const catReponse = await axios.get(CAT_API)
+
+          const dogReponse = await axios.get(DOG_API)
+
+          res.send(
+            `<h1>Cat🐱 Dog🐕</h1>
+            <img src="${catReponse.data[0].url}" alt="Cat" style="width:300px height:300px" >
+            <img src="${dogReponse.data.message}" alt="Dog" style="width:300px height:300px">
+            <br>
+            <button onClick="window.location.reload()">New Img</button>
+            `
+          );
+
+
+      }catch(error){
+           res.status(500).send('Error loading image')
+           //Internal server issue
+      }
+
+} )
+
+app.listen(PORT,()=>{
+    console.log(`Server running at http://localhost:${PORT}`);
+})

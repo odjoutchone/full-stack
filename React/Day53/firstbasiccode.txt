@@ -1,0 +1,51 @@
+import React from "react";
+
+//Every Compoment:it is made of one function
+//A block of code
+
+function Fruit(){   //js function
+    return(
+        <div style={{textAlign:'center', backgroundColor:'lightblue'}}>
+            <h1>Apple</h1>
+            <p>This is my fav fruit</p>
+        </div>
+    );
+
+}
+
+export default Fruit;
+
+
+
+
+
+import React from "react";
+
+function Veg(){
+    return(
+        <div>
+            <h1 style={ {textAlign:'center', color:'red'} }>Green Salad</h1>
+            <img src="https://plus.unsplash.com/premium_photo-1690561082420-fad21ede2431?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8R3JlZW4lMjBzYWxhZHxlbnwwfHwwfHx8MA%3D%3D" alt="vegetable" height="150" width="150"   />
+        </div>
+    );
+}
+
+export default Veg;
+
+
+
+import React from "react";
+import Fruit from "./Fruit";
+import Veg from "./Veg";
+
+function App(){
+  return(
+    <div>
+      <h1 style={ {textAlign:'center',color:'bisque'}}>MY FIRST REACT APP</h1>
+      <Fruit />
+      <Veg />
+      <Veg />
+    </div>
+  )
+}
+  export default App;

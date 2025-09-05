@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function wait(ms){  //wait for some millisecond
+
+            return new Promise(resolve=>setTimeout(resolve,ms))
+            // setTimeout(()=>{
+            //     resolve
+            // },ms)
+
+        }
+        wait(1000) //1000- 1sec
+
+        .then(()=>{
+            console.log("Step 1")
+            return wait(1000)
+        })
+
+        .then(()=>{
+            console.log("Step 2")
+            return wait(1000)
+        })
+
+        .then(()=>{
+            console.log("Step 3")
+            return wait(1000)
+        })
+
+        .then(()=>{
+            console.log("Step 4")
+        })
+
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // let randomNum = Math.floor(Math.random()*2); 
+        // console.log(randomNum)
+        function spinWheel(){
+            return new Promise((resolve,reject)=>{
+            
+                 console.log("Spinng the Wheeel....")
+
+                 setTimeout(()=>{
+
+                   let randomNum = Math.random(); 
+
+                   if(randomNum > 0.2){
+                    let prices =["Gift card","FreePizza" ,"Movie ticket","cashback"]
+                    let reward =prices[Math.floor(Math.random()*prices.length)]
+                              
+                       resolve("Congration you won " + reward)
+
+                   }else{
+                        reject("Opps YOu didnt win better luck next time")
+                   }
+
+                 },2000)
+
+
+            });
+        }
+
+        spinWheel()
+        .then(result=>console.log(result))
+        .catch(error=>console.log(error))
+        .finally(()=>console.log("game over Thank you playing"))
+    </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+import React ,{useState} from "react"
+
+function MoodSelector(){
+
+    const [mood,setMood] = useState('')
+
+    //* updated code: store the emoji
+    const [activeEmoji,setActiveEmoji] = useState(null)
+
+    //click event is now known as onClick
+    //How to use this event
+    //1. you go to the tag where this event will happen
+     // 2. Create a function to handle the event
+
+     const handleMood = (selectedMood , index)=>{
+            setMood(selectedMood);
+            setActiveEmoji(index);
+
+
+            //Reset the animation after 500ms
+            setTimeout(()=> setActiveEmoji(null),500)
+     }
+
+
+     const getMessage = ()=>{
+       
+         switch(mood){
+   
+            case 'happy':
+                return "You are feeling happy!";
+
+            case 'neutral':
+                return "You are feeling neutral";
+
+            case 'sad':
+                return"You are sad";
+
+            case 'angry':
+                return " calm down ,its okay"
+               
+            default:
+                 return "How are you feeling today?"   
+        }
+     };
+
+      const getBackgroundColor = ()=>{
+       
+         switch(mood){
+   
+            case 'happy':
+                return "#d4edda";
+
+            case 'neutral':
+                return "yellow"
+
+            case 'sad':
+                return "#d1ecf1"
+
+            case 'angry':
+                return "#f8d7da"
+               
+            default:
+                 return "#ffffff"   
+        }
+     };
+
+       //* updtaed version
+        const emojis = ['😊','😑','😢','😠']
+        const moods = ['happy','neutral','sad','angry']
+
+
+    return(
+        //HTML STRUCTURE: WEBPAGE
+        //version:1
+//         <div className="mood-box" style={ {backgroundColor:getBackgroundColor()} }>
+//             <div className="emoji-list">
+//                 <span onClick={()=> handleMood('happy')} className="emoji">😊</span>
+//                 <span onClick={ ()=> handleMood('neutral')} className="emoji">😑</span>
+//                 <span onClick={ ()=> handleMood('sad')} className="emoji">😢</span>
+//                 <span onClick={()=> handleMood('angry')} className="emoji">😠</span>
+//             </div>
+//             <p className="message">{getMessage()}</p>
+//         </div>
+//     )
+// }
+
+
+
+
+//* updated version
+
+ <div className="mood-box" style={ {backgroundColor:getBackgroundColor()} }>
+            <div className="emoji-list">
+                {emojis.map((emoji,index)=>(
+               <span
+                key={index}
+                onClick={() =>handleMood(moods[index],index)}
+               className={`emoji ${activeEmoji === index ? 'pop-animation': ''}`}
+                >
+                {emoji}
+               </span>
+                ))}
+            </div>
+            <p className="message">{getMessage()}</p>
+        </div>
+    )
+}
+export default MoodSelector;
+
+
+
+
+
+
+import React from "react";
+import './App.css';
+import MoodSelector from "./MoodSelector";
+
+function App(){
+  return(
+    <div className="app-container">
+      <h1>Emoji Mood Selector</h1>
+      <MoodSelector />
+    </div>
+  )
+}
+
+export default App;
+
+
+
+
+
+
+body{
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  background-color: #f0f4f8;
+}
+
+.app-container{
+
+    text-align: center;
+    padding: 40px;
+}
+
+.mood-box{
+  background: #fff;
+  border-radius: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 30px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+.emoji-list{
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.emoji{
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: transform 0.3s;
+
+}
+
+.emoji:hover{
+  transform: scale(1.3);
+}
+
+.message{
+  font-size: 18px;
+  color: #333;
+}
+/* 
+RULES OF ANIMATION
+1. DEFINE ANIMATION NAME
+2. @keyframes */
+
+/* @keyframes pop{
+  0% {transform: scale(1); opacity: 0.8;}
+  50% {transform: scale(1.3); opacity: 1}
+  100% {transform: scale(1);}
+}
+
+
+.pop-animation{
+  animation: pop 0.4s ease-in-out;
+} */
+
+
+/* FADE ANNIMATION */
+
+
+@keyframes fade{
+  0%   {opacity: 1; }
+  50%  {opacity: 0.2; }
+  100% {opacity: 1; }
+}
+
+
+.pop-animation{
+  animation: fade 0.5s ease-in-out;
+}

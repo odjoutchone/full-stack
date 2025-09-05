@@ -1,0 +1,154 @@
+test> show dbs
+admin          40.00 KiB
+config         72.00 KiB
+local          80.00 KiB
+onlineStore    72.00 KiB
+school         60.00 KiB
+studentDB      80.00 KiB
+todoDB         72.00 KiB
+zomato-clone  108.00 KiB
+test> use edureka
+switched to db edureka
+edureka> db.studentsinsertOne( {name:"Sandhya" , course:"Full stack" , College:"abc" }   )
+TypeError: db.studentsinsertOne is not a function
+edureka> db.students.insertOne( {name:"Sandhya" , course:"Full stack" , College:"abc" }   )
+{
+  acknowledged: true,
+  insertedId: ObjectId('681e1181e1fdaa0e292710bc')
+}
+edureka> db.students.insertOne( {name:"Gaurav , course:"Full stack" , College:"xyz" }   )
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:47)
+
+> 1 | db.students.insertOne( {name:"Gaurav , course:"Full stack" , College:"xyz" }   )
+    |                                                ^
+  2 |
+
+edureka> db.students.insertOne( {name:"Gaurav" , course:"Full stack" , College:"xyz" }   )
+{
+  acknowledged: true,
+  insertedId: ObjectId('681e11d4e1fdaa0e292710bd')
+}
+edureka> db.students.find()
+[
+  {
+    _id: ObjectId('681e1181e1fdaa0e292710bc'),
+    name: 'Sandhya',
+    course: 'Full stack',
+    College: 'abc'
+  },
+  {
+    _id: ObjectId('681e11d4e1fdaa0e292710bd'),
+    name: 'Gaurav',
+    course: 'Full stack',
+    College: 'xyz'
+  }
+]
+edureka> db.students.insertMany( [ {name:"Ayesha" , course:"Fullstack", college,"abc"} , {name:"Vani" , course:"Full stack" , college:"xyz"} ])
+Uncaught:
+SyntaxError: Unexpected token (1:76)
+
+> 1 | db.students.insertMany( [ {name:"Ayesha" , course:"Fullstack", college,"abc"} , {name:"Vani" , course:"Full stack" , college:"xyz"} ])
+    |                                                                             ^
+  2 |
+
+edureka> db.students.insertMany( [ {name:"Ayesha" , course:"Fullstack", college:"abc"} , {name:"Vani" , course:"Full stack" , college:"xyz"} ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('681e12eae1fdaa0e292710be'),
+    '1': ObjectId('681e12eae1fdaa0e292710bf')
+  }
+}
+edureka> db.students.find()
+[
+  {
+    _id: ObjectId('681e1181e1fdaa0e292710bc'),
+    name: 'Sandhya',
+    course: 'Full stack',
+    College: 'abc'
+  },
+  {
+    _id: ObjectId('681e11d4e1fdaa0e292710bd'),
+    name: 'Gaurav',
+    course: 'Full stack',
+    College: 'xyz'
+  },
+  {
+    _id: ObjectId('681e12eae1fdaa0e292710be'),
+    name: 'Ayesha',
+    course: 'Fullstack',
+    college: 'abc'
+  },
+  {
+    _id: ObjectId('681e12eae1fdaa0e292710bf'),
+    name: 'Vani',
+    course: 'Full stack',
+    college: 'xyz'
+  }
+]
+edureka> db.students.updateOne( {name:"Gaurav"} , {$set : { course:"Data sci"} } )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+edureka> db.students.find()
+[
+  {
+    _id: ObjectId('681e1181e1fdaa0e292710bc'),
+    name: 'Sandhya',
+    course: 'Full stack',
+    College: 'abc'
+  },
+  {
+    _id: ObjectId('681e11d4e1fdaa0e292710bd'),
+    name: 'Gaurav',
+    course: 'Data sci',
+    College: 'xyz'
+  },
+  {
+    _id: ObjectId('681e12eae1fdaa0e292710be'),
+    name: 'Ayesha',
+    course: 'Fullstack',
+    college: 'abc'
+  },
+  {
+    _id: ObjectId('681e12eae1fdaa0e292710bf'),
+    name: 'Vani',
+    course: 'Full stack',
+    college: 'xyz'
+  }
+]
+edureka> db.students.deleteOne( {name:"Gaurav"})
+{ acknowledged: true, deletedCount: 1 }
+edureka> db.students.find()
+[
+  {
+    _id: ObjectId('681e1181e1fdaa0e292710bc'),
+    name: 'Sandhya',
+    course: 'Full stack',
+    College: 'abc'
+  },
+  {
+    _id: ObjectId('681e12eae1fdaa0e292710be'),
+    name: 'Ayesha',
+    course: 'Fullstack',
+    college: 'abc'
+  },
+  {
+    _id: ObjectId('681e12eae1fdaa0e292710bf'),
+    name: 'Vani',
+    course: 'Full stack',
+    college: 'xyz'
+  }
+]
+edureka> db.students.drop()
+true
+edureka> db.students.find()
+
+edureka> db.dropDatabase()
+{ ok: 1, dropped: 'edureka' }
+edureka>

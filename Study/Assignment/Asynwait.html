@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Search Items</title>
+</head>
+<body>
+ <input type="text" id="searchInput" placeholder="Search for items...">
+ <button onclick="searchItems()">Search</button>
+ <ul id="resultsList"></ul>
+
+
+ <script>
+ async function searchItems() {
+ const searchTerm = document.getElementById('searchInput').value;
+ const resultsList = document.getElementById('resultsList');
+
+
+ // Clear previous results
+ resultsList.innerHTML = '';
+
+
+ try {
+ // Fetch data from the API
+ const response = await fetch('https://dog.ceo/api/breeds/image/random');
+
+
+ // Check if the request was successful
+ if (!response.ok) {
+ throw new Error(`HTTP error! status: ${response.status}`);
+ }
+
+
+ const data = await response.json();
+
+
+ // Display results
+ data.forEach(item => {
+ const listItem = document.createElement('li');
+ listItem.textContent = item.name; // Assuming each item has a 'name' property
+ resultsList.appendChild(listItem);
+ });
+ } catch (error) {
+ console.error("Error fetching or processing data:", error);
+ const listItem = document.createElement('li');
+ listItem.textContent = "Error: Could not retrieve data.";
+ resultsList.appendChild(listItem);
+ }
+ }
+ </script>
+</body>
+</html>

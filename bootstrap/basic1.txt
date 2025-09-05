@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //DATA TYPES _ TYPES OF DATA
+
+        //1.String-  "string"
+
+        var name="Naveen123";  //"text"
+        console.log(typeof(name));
+
+        //2Number - 21,1.2,-21
+        var age= 21
+        console.log(typeof(age))
+
+        //3.Boolean - true or false
+        var xyz = false;
+        console.log(typeof(xyz))
+
+        //4.Undefined- //no value has been assigned
+        var Anand;
+        console.log(typeof(Anand));
+
+        //5.Null - object
+        var x=null;
+        console.log(typeof(x))
+
+        //BigInt-- BIGGER INTERGER(NUMBER)
+        var radiusofearth = 43376354632452n;  //use n notation at the last of value 
+        console.log(typeof(radiusofearth));
+
+
+        //SYMBOL -- UNIQUE ID
+        var c = Symbol(44);
+        console.log(typeof(c))
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        var abc = "Joel";     //    "Text"
+        //variablename abc is storing value joel
+        console.log(abc)
+
+        var age=21;
+        //variablename age is storing value 21
+        console.log(age)
+
+        const xyz = "Ayesha";  //fixed value
+        
+        console.log(xyz)
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <script>
+        console.log("Hii How are you i am from head!");
+    </script> -->
+</head>
+<body>
+    <h1>hello js</h1>
+    
+
+
+
+    <script>
+        //console.log(); print any statment;
+        console.log("Hii How are you i am from body!");
+    </script>
+</body>
+</html>

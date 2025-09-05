@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //fetch('Api Link')= it is used to get information from Api
+
+        fetch('https://randomuser.me/api/')
+
+        //resolve-succesfully fetch data from API
+        //we convert the response into json format
+        // json - convert the data into human readable format
+        //json - javascript object notation - data in form of object
+
+        .then(response=>response.json())
+
+        .then(data=>console.log(data))
+             
+        //.json() method to convert into human readale format
+
+
+        //reject- failed
+
+        .catch(error=>console.log('Error ',error));
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

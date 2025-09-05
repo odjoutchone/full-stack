@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class HashTable{
+
+              constructor(){
+                this.table = new Array(127)
+                this.size = 0
+
+              }
+
+              //HASH FUNCTION/Method;
+              _hash(key){
+                 let hash = 0;
+
+                 for(let i=0;i<key.length;i++){
+                    hash+= key.charCodeAt(i)    
+                      
+                 }
+
+                 return hash % this.table.length
+              }
+
+
+              //set - add the data
+               
+              set(key,value){
+                let index = this._hash(key)
+
+                this.table[index] = [key,value]
+                this.size++
+              }
+
+
+              //get - get the data
+               get(key){
+                const index = this._hash(key)
+
+                return this.table[index];
+               }
+        }
+
+
+        //
+        const musicLib = new HashTable();
+
+        musicLib.set('The Weekend','Blinding Lights');
+        musicLib.set('Ed sheeran','Shape of U');
+        musicLib.set('Post Malon','sunflower');
+        musicLib.set('Shatta','freedom');
+
+        const xyz = musicLib.get('Post')
+        console.log(xyz)
+
+
+        console.log(musicLib);
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let abc = new Map();
+
+        abc.set("Name","Ayesha")
+        abc.set("Student","Suguna")
+        abc.set("Id_number",123)
+
+
+        //Get the value
+        console.log(abc.get("Id_number"))
+
+        //No of Keys
+        console.log(abc.keys())
+
+        //values
+        console.log(abc.values())
+
+        //has()- to check weather the data exits or not in obkj
+        console.log(abc.has("Abc"))
+
+
+        //remove-1 data
+        abc.delete("Student")
+
+
+        //
+        abc.clear()
+
+        console.log(abc.entries())
+        
+         console.log(abc)
+    </script>
+</body>
+</html>

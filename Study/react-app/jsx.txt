@@ -1,0 +1,180 @@
+import React from "react";
+
+function Hello(){
+return(
+    <div>
+        <h1>Hello Sylvester</h1>
+        <p>This is rendered using JSX In react</p>
+    </div>
+)
+
+}
+export default Hello
+
+
+
+
+------------------------
+
+import React ,{useState} from "react";
+import './App.css' 
+
+function Counter(){
+
+    const [count, setCount] = useState(0)
+
+    const getEmoji = ()=>{
+        if(count < 5) return '😊';
+        if(count < 10) return '😎';
+        if(count < 15) return '🤩';
+        return '☠';
+    }
+
+    const getBackgroud = ()=>{
+         if(count < 5) return '#e3f2fd';
+        if(count < 10) return 'Yellow';
+        if(count < 15) return 'red';
+        return 'blue';
+    }
+
+
+    return(
+        <div className="counter-box" style={ {backgroundColor: getBackgroud()}}>
+            <h2>React click counter</h2>
+            <p className="emoji">{getEmoji()}</p>
+            <p className="count">You have Clicked:  {count} times </p>
+            <button onClick={()=> setCount(count+1)}>Click me</button>
+        </div>
+    )
+}
+export default Counter;
+
+-------------------
+
+
+import React , {useState} from "react";
+import './App.css'
+
+function StepTracker(){
+
+const [steps,setSteps] = useState(0)
+
+const getMessage = ()=>{
+    if(steps === 0) return "Start Walking"
+     if(steps < 1000) return "warmming up"
+      if(steps < 5000) return "keep going"
+       if(steps < 10000) return "You are doing great"
+       return "Goal Achived"
+};
+
+const getBackgroud = ()=>{
+    if(steps === 0) return "light yellow"
+     if(steps < 1000) return "blue"
+      if(steps < 5000) return "red"
+       if(steps < 10000) return "green"
+       return "Orange"
+}
+
+const addSteps = ()=>{
+    setSteps(steps + 500);
+}
+
+const resetStep = ()=>{
+    setSteps(0)
+}
+
+    return(
+        <div className="tracker-box" style={ {backgroundColor:getBackgroud()}}>
+            <h2>Fitness Step Tracker</h2>
+    
+            <p className="steps"> {steps}  Steps👞</p>
+            <p className="message"> {getMessage()}</p>
+            <button onClick={addSteps}>Add 500 Steps</button>
+            <button onClick={resetStep}> Reset</button>
+        </div>
+    )
+
+}
+export default StepTracker;
+
+---------------
+
+
+import React from "react";
+import Hello from "./Hello";
+import Counter from "./Counter";
+import StepTracker from "./StepTracker";
+
+function App(){
+  return(
+    <div className="App">
+      <Hello />
+      <Counter />
+      <StepTracker />
+    </div>
+  )
+}
+
+export default App
+
+
+-----------------
+
+.App {
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.counter-box{
+  padding: 40px;
+  width: 300px;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+}
+
+.emoji{
+  font-size: 50px;
+  margin: 10px 0;
+}
+
+.count{
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+button{
+  padding: 10px 20px;
+ font-size: 16px;
+ background-color: #007bff;
+ color: white;
+ border: none;
+ border-radius: 6px;
+ cursor: pointer;
+}
+
+
+.tracker-box{
+  padding: 40px;
+  width: 320px;
+  margin: auto;
+  border-radius: 14px;
+ transition: backgroud-color 0.4s ease;
+}
+
+.emoji {
+  font-size: 24px;
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+.fade{
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn{
+  from {opacity: 0; transform: scale(0.9);}
+  to { opacity: 1; transform: scale(1);}
+}

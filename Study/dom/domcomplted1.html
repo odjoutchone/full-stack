@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            color: coral;
+            margin: 0;
+        }
+
+        button{
+            margin: 20px;
+            height: 50px;
+            border-radius: 10px;
+            border: 1px solid brown;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Click to chnage Theme- backgroundColor</h1>
+    
+    <!-- h1... h6 -->
+
+    
+
+    <button id="darkbutton">Dark</button>
+    <button id="bluebutton">Blue-Theme</button>
+    <button id="yellobutton">Yellow-Theme</button>
+
+    <marquee style="background-color: white; padding: 10px">JOIN NOW</marquee>
+
+<script>
+    //Events - ACTION PERFORMED BY THE USER
+    //Type of Action/Event -- CLICK
+    //EventListner-- it will listen the event performed by user
+
+    //Format-
+    //selectthelement in which user is performing event . AddEventListner('Type of Event' , function()-to do task)
+
+    //Select the element
+    const darkbutton = document.getElementById("darkbutton");
+    const bluebutton = document.getElementById("bluebutton");
+    const yellobutton = document.getElementById("yellobutton");
+
+    darkbutton.addEventListener("click" , function(){
+        document.body.style.backgroundColor="black"
+    });
+
+    bluebutton.addEventListener("click", function(){
+        document.body.style.backgroundColor="blue"
+    })
+
+    yellobutton.addEventListener("click", function(){
+        document.body.style.backgroundColor="yellow"
+    })
+
+</script>
+</body>
+</html>

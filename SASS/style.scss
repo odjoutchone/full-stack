@@ -1,0 +1,23 @@
+// DEFINE VARIBLE-$
+
+$primary:red;
+$secondary:blue; 
+
+// STYLE
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: lightcoral;
+
+    h1{
+        color:$primary;
+        text-align: center;
+
+    }
+
+    p{
+        color:$secondary;
+        text-align: center;
+
+    }
+}

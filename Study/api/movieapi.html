@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body{
+        background: linear-gradient(to right , #4facfe,#00f2fe);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .movieInput{
+        max-width: 400px;
+        width: 100%;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: rgba(225, 225, 225, 0.9);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        text-align: center;
+    }
+    .trailerLink{
+        
+        max-width: 400px;
+        width: 100%;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        text-align: center;
+
+    }
+
+
+    </style>
+</head>
+<body>
+    <h1>Movie Search</h1>
+    <input type="text" id="movieInput" placeholder="Enter Movie name">
+    <button onclick="fetchMovie()">Search Movie</button>
+
+    <h2 id="title"></h2>
+    <img src="" id="poster" width="200"> 
+    <section>
+        <h3 id="year"></h3>
+        <h4 id="description"></h4>
+
+    </section>
+
+    
+    
+        <button><a id="trailerLink" href="#" traget="_blank">Watch Trailer</a></button>
+    
+    
+
+
+    <script>
+           async function fetchMovie(){
+           
+try{
+
+    let movieName = document.getElementById("movieInput").value;
+
+    if(!movieName){
+        alert("please enter movie");
+        return;
+    }
+
+            let url=`https://www.omdbapi.com/?t=${movieName}&apikey=a6606658`
+  
+    let response  = await  fetch(url);
+    let data = await response.json();
+
+  //  console.log(data)
+
+
+   if(data.Response == "False"){
+    alert("Movie not found!")
+    return;
+   }
+
+   document.getElementById("title").innerText = data.Title;
+   document.getElementById("poster").src = data.Poster;
+   document.getElementById("description").innerText = data.Plot;
+   document.getElementById("year").innerText = data.Year;
+
+
+   //Create YOUTUBE SEARCH LINK
+   let youtubeSearch = `https://www.youtube.com/results?search_query=${data.Title}+trailer`;
+   document.getElementById("trailerLink").href= youtubeSearch;
+
+
+
+
+}catch(error){
+    console.log('Error',error)
+}
+
+
+}
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
+
+
+
+
+

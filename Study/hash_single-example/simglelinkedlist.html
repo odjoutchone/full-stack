@@ -1,0 +1,53 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class Node{
+
+            constructor(value){
+                this.value= value;
+                this.next = null;
+            }
+        }
+
+        class SignleLinkedList{
+
+             constructor(){
+                this.head=null;   //1st song playlist
+                this.tail=null;   //last song 
+                this.length =0;
+             }
+
+
+             //method to add Node to create the list
+             append(value){
+                const newNode = new Node(value);  //created a new Node (box)
+
+                if(!this.head){   //list is empty
+                 
+                    this.head = newNode
+                    this.tail = newNode;
+                }else{   //is there is alred some nodes are existed
+                    this.tail.next = newNode
+                    this.tail = newNode
+                }
+                this.length++;
+             }
+        }
+
+
+        const list = new SignleLinkedList()
+        
+        list.append("song 1")
+        list.append("song 2")
+        console.log(list)
+    </script>
+</body>
+</html>

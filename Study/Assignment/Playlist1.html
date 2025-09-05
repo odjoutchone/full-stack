@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Create Node
+        class SongNode{
+            constructor(name,url){
+                this.name=name
+                this.url=url
+                this.next=null
+            }
+        }
+
+        //Create head
+        class playList{
+            constructor(){
+                this.head = null
+                this.size = 0
+            }
+        }
+
+        // Add song
+
+        add(name, url)
+        const newSong = new SongNode(name,url)
+
+        if(!this.head){
+            this.head=newSong
+            this.current=this.head
+        }else{
+            let temp=this.head
+        while(temp.next){
+            temp=temp.next
+        }
+        temp=temp.next=NewSong
+       }
+       alert(`Added: + $ {NewSong}`)
+        
+        
+
+    
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //object - {} adjancenyList 
+    //{key:NOde,Vlaue:array of NOde of nodes its connected}
+
+    class Graph{
+        constructor(){
+            this.adjacenecyList = {}
+        }
+
+        //Operations
+        //1. Add a Node(Person)
+        addNode(node){
+            if(!this.adjacenecyList[node]){
+                this.adjacenecyList[node] = []
+            }
+        }
+
+
+        //Add an Edge(Friendship)
+        addEdge(node1,node2){
+            this.adjacenecyList[node1].push(node2);
+            this.adjacenecyList[node2].push(node1);
+
+        }
+
+        removeEdge(node1,node2){
+                this.adjacenecyList[node1] = this.adjacenecyList[node1].filter(friend => friend !== node2)
+                this.adjacenecyList[node2] = this.adjacenecyList[node2].filter(friend => friend !== node1)
+        }
+
+
+        //Remove A Node(Person leaves the Netwrok)
+        removeNode(node){
+          while(this.adjacenecyList[node].length){
+            const adjacentNode = this.adjacenecyList[node].pop();
+              this.removeEdge(node,adjacentNode)
+          }
+          delete this.adjacenecyList[node];
+        }
+
+    }
+
+
+    //Social Network
+    const Facebook = new Graph();
+
+    Facebook.addNode("Sylvester");
+    Facebook.addNode("Gaurav");
+    Facebook.addNode("Suguna");
+
+
+    Facebook.addEdge("Sylvester","Gaurav");
+    Facebook.addEdge("Sylvester","Suguna");
+    Facebook.addEdge("Gaurav","Suguna");
+
+
+    Facebook.removeEdge("Sylvester","Suguna")
+
+    Facebook.removeNode("Gaurav");
+
+    console.log(Facebook.adjacenecyList);
+
+
+
+
+
+        </script>
+
+</body>
+</html>

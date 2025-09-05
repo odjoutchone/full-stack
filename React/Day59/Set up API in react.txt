@@ -1,0 +1,6 @@
+Set up API in react
+
+1. npm create vite@latest ProjectName-app --template react
+2. cd ProjectName-app
+3. npm install axios
+4. npm run dev

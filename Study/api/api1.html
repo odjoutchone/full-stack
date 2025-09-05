@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+   
+       async function getUserData(){
+
+            try{
+                //trying to fetch the data
+
+                let response = await fetch('https://randomuser.me/api/')
+
+                //response getting or not
+                if(!response.ok){
+                    throw new Error('Netwrk Response was not okay :' + response.statusText)
+                }
+
+                let data = await response.json()
+                console.log(data);
+
+            }
+            catch(error){
+                //catch all types of error
+                  console.log('Error',error);
+
+            }
+
+
+       }
+
+       getUserData();
+
+
+    </script>
+</body>
+</html>

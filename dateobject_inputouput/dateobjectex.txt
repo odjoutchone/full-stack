@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+        // let abc="Date"
+        // console.log(typeof(abc))
+
+        let xyz = new Date();
+        console.log(typeof(xyz));  // whenever we use new keyword to any varible it becomes object
+
+        //Date Object - we can use inbuilt methods directly
+
+        //syntax  console.log(objectname.methodname())
+
+        console.log(xyz.getFullYear());
+        console.log(xyz.getMonth());  //Jan starts with 0
+        console.log(xyz.getDate())
+        console.log(xyz.getDay());  //monday starts with 1 
+        console.log(xyz.getHours());
+
+
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>ARRAY AND ITS OPERATIONS</h1>
+
+    <script>
+        let fruits = ["Apple","Mango","Grapes","Gauva","Dragon fruits"]
+        //arrayname - fruits
+        //length-no of data --  5
+        //last index = length - 1
+
+
+        console.log(fruits[0]);
+        console.log(fruits[5]);  //ourside of array no data
+
+        //ADD THE DATA IN ARRAY
+
+        //PUSH- add the data at the last of array 
+        fruits.push("Strawberry");  
+
+        //unshift -- add the data in array - first of th aatay
+        fruits.unshift("Banana");
+        
+
+
+        ///REMOVE THE DATA FROM ARRAY
+
+        //pop()- remove the data from array from last
+        fruits.pop();
+
+        //shift()- remove the data from beginning in array
+        fruits.shift()
+        console.log(fruits)
+
+
+        //Divide the aaray
+        let newArray = fruits.slice(1,3);   // slice(1,index no - 1)
+        //console.log(newArray)
+
+
+        //Adding the data at any point(index no)
+        //Splice 
+        //1- replace old data
+        //0 - not replace with old data
+
+        fruits.splice(2,1,"New DATA")  //delete the grapes
+        fruits.splice(4,0,"Kiwi")
+
+        console.log(fruits)
+
+
+        //forEAch - call the function for each item in array
+         //function - task
+
+         fruits.forEach(function(somevarible){
+               console.log(somevarible);
+         });
+
+         
+
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //String - text
+
+        let firstname ="Ayesha";
+
+        let lastname = "Imrana";
+
+        let fullname = firstname + "  " + lastname;
+        console.log(fullname)
+
+        //length- no of character in string
+        console.log(firstname.length);
+
+        console.log(firstname.toUpperCase());
+
+        console.log(lastname.toLowerCase())
+
+        console.log(firstname[3])  //[indexno]
+
+        let xyz = "Hello Joel How are you?"
+        console.log(xyz)
+        console.log(xyz.replace('Joel','Everyone'));
+    </script>
+</body>
+</html>

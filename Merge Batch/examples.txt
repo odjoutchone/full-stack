@@ -1,0 +1,78 @@
+var temp = 18;
+
+    if(temp>=30){
+        alert("It is a sunny day")
+    }
+    else if(temp>25){
+        document.write('It is Lit warm outside')
+    }
+    else if(temp>20){
+        console.log("It is nice weather")
+    }
+    else{
+        console.log("It is cold outside")
+    }
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //step1: Define the food items(Objects)
+        let pizza =  { name:"Pizzaaaa" , price:200 };
+        let burger = { name:"BurgerDb",  price :100};
+        let pasta =  { name:"Pasta Italian", price:150};
+
+        // console.log(pizza.price);200
+        // console.log(burger.pizza);10
+
+        //Step 2: Customer order(Array);
+
+        let cart = [pizza,burger,pasta];  //Array can aslo stores mutiple object
+
+        //Step 3: Calculate total Price (Using Operator - +)
+        let totalPrice = pizza.price + burger.price + pasta.price;//addition
+
+
+         console.log("🛒YOUR CART ITEMS:");
+
+         cart.forEach( function(item){
+            console.log("-"  + item.name + ":" + item.price)
+         });
+        
+         console.log("Total Price before Discount :" + totalPrice);
+
+         //Step 4: Apply Discount (Using conditional statment)
+         let isPremiumUser = false; //Boolean (Vip user)
+         let discount = 0;
+
+         if(totalPrice > 300 && isPremiumUser){
+            discount = totalPrice * 0.2; //20% discount 
+            console.log("Premium user Discount Applided: 20%");
+         }
+         else if(totalPrice >300){
+            discount = totalPrice * 0.1; // 10% 
+            console.log("Regular discount applied: 10%")
+         } 
+         else{
+            console.log("No Discount Applied")
+         }
+
+         //Step 5 : Final Price
+         let finalPrice = totalPrice - discount; //Subtraction
+         console.log("Final Price to Pay: " + finalPrice)
+            
+
+
+
+
+    </script>
+</body>
+</html>

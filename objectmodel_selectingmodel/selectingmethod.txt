@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="myId">Heelo guys</p>
+
+    <script>
+        //Selecting Elemnt -- Selecting Tag from HTML body
+        //body is refer as document in js
+
+        //select by its id
+        const ele = document.getElementById("myId")
+        console.log(ele.textContent);  // textContent is used to display text of any tag
+
+        
+        </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     
+
+    <div class="Box">First</div> 
+    <div class="Box">SECOND</div>
+
+    <script>
+        // By classname
+
+       const ele1 = document.getElementsByClassName("Box")
+       console.log(ele1[1].textContent)
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>PAra - 0</p>
+    <p>PAra - 1</p>
+    <p id="myId">Para - 2</p>
+
+    <script>
+        //select Tag name
+
+      const ele2 = document.getElementsByTagName("p")
+      console.log(ele2[2].textContent)
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <p id="text">Hii Everyone</p>
+
+    <script>
+        const ele = document.getElementById("text");
+        ele.textContent = "Welcome to JS MAGIC!!!";
+        console.log(ele.textContent);
+       </script> -->
+
+
+      <div id="conatiner"><p> Old Content</p></div> 
+
+      <script>
+          const ele1 = document.getElementById("conatiner");
+          ele1.innerHTML = `<div><h1>Hii</h1>
+                              <img src="download.jpg">
+                                             </div>`;
+          console.log(ele1.innerHTML);
+      </script>
+
+      <!-- CHANGE THE STYLE -->
+       <!-- <p id="myid"> STYLED OLD ME</p>
+
+       <script>
+        const ele3 = document.getElementById("myid");
+        ele3.style.color="red";
+        ele3.style.backgroundColor="blue";
+       </script> -->
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div class="myclass">First </div>
+    <div class="myclass">Second</div>
+    
+    
+
+    <script>
+        //QuerySelector -- IT FOLLOWS CSS CONCEPT  
+        //#idname
+        //.classname
+
+      const ele4 =  document.querySelectorAll(".myclass");
+      console.log(ele4[1].textContent);
+
+
+    </script>
+</body>
+</html>

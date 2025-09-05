@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>Rick and Morphy Image</h1>
+     <button onclick="fetchRickImage()">Get Rick and Morphy Image</button>
+     <br><br>
+     <img id="rickImage" src="" alt="Rick and Morphy Image will appear" width="300">
+
+
+
+    <script>
+
+      function fetchRickImage(){
+        //Step 1: fetch the API the data
+          fetch(" https://rickandmortyapi.com/api/character")
+
+          .then(response=>response.json())
+          .then(data=>{
+            document.getElementById("rickImage").src=data.info.next;
+          })
+
+          .catch(error=>console.log("Error:",error))
+
+      }
+    </script>
+</body>
+</html>

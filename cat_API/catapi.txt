@@ -1,0 +1,62 @@
+const express = require('express')
+const axios = require('axios')  //fetch
+const app = express();
+
+//CODE LOIC
+const CAT_API_URL = 'https://api.thecatapi.com/v1/images/search';
+
+//Fetch a random image
+app.get('/random-cat',async (req,res)=>{
+
+   try{
+           const response = await axios.get(CAT_API_URL)
+
+           const catImageUrl  =  response.data[0].url;
+
+           res.send(`
+            <html>
+            <head>
+            <title>RandomCat</title>
+            <body>
+            <h1>Random</h1>
+            <img src="${catImageUrl }" style="border-radius:10px">
+            </body>
+            </html>
+            `)
+
+
+   }catch(error){
+         res.status(500).json( {error:'Error fetching Cat Image'} )
+         //500- Internal server Problem
+   }
+
+})
+
+app.listen(3300,()=>{
+    console.log('Server Ruuning on http://localhost:3300')
+})
+
+
+//Import the Express Module
+const express = require('express')
+
+//Create an instance of Express
+const app = express();
+
+//Define a simple array of books
+const books = [
+    {id:1,title:'The Hoobit',author:'J.R.R'},
+    {id:2,title:'1984',author:'George'},
+    {id:3,title:'Harry potter',author:'J.K Rowling'},
+];
+
+//Create a path/route to get list of books
+
+app.get('/books',(req,res)=>{
+    res.json(books)
+});
+
+//Start the server 
+app.listen(3000,()=>{
+    console.log('Server is Ruuning on this port http://localhost:3000')
+})

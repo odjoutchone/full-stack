@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Submit Data</h1>
+    <form  id="dataForm">
+       <label for="name">Name:</label>
+       <input type="text" id="name" name="name" required><br><br>
+
+       <label for="email">Email:</label>
+       <input type="email" id="email" name="email" required><br><br>
+
+       <button type="submit">Submit</button>
+       <!-- button type is always submit inside the form -->
+    </form>
+
+
+    <script>
+         const form = document.getElementById('dataForm');
+
+         form.addEventListener('submit', async (e)=>{
+             e.preventDefault();  //without reloading of webpage
+
+             const name = document.getElementById('name').value;
+             const email = document.getElementById('email').value;
+
+             try{
+                //set up backend connection and send the data 
+                const response = await fetch('http://localhost:3000/saveData',{
+                    method:'POST',
+                    headers:{
+                        'Content-Type':'application/json',
+                    },
+                    body: JSON.stringify({name,email}),
+                });
+
+                const result = await response.json()
+                alert(result.message);
+
+             }catch(error){
+                alert('Failed to submit data')
+             }
+
+        });
+        </script>
+</body>
+</html>
+
+
+
+
+
+
+
+const express = require('express')
+const mongoose = require('mongoose')
+const cors = require('cors')
+const bodyParser = require('body-parser')
+
+const app = express()
+const PORT = 3000;
+
+//Middleware set up
+app.use(bodyParser.json())
+app.use(cors())
+
+//Connect to MongoDB
+mongoose.connect('mongodb://localhost:27017/myDatabase')
+
+const db = mongoose.connection
+db.on('eror',console.error.bind(console,'Connection error:'))
+db.once('open',()=>{
+    console.log('Connected to MongoDB')
+})
+
+//Schema and Model
+const DataSchema  = new mongoose.Schema({
+        name:String,
+        email:String,
+});
+
+//Model- collection and help us to the operarion
+const Data =  mongoose.model('Data',DataSchema)
+
+//API ROUTE TO SAVE THE DATA
+
+app.post('/saveData',async(req,res)=>{
+    const {name,email} = req.body;
+  
+      try{
+        const newData = new Data({name , email});
+        await newData.save()
+        res.json( {message:'Data saved succesfully'})
+
+      }catch(eror){
+         res.status(500).json(  {error:'Failed to save data'})
+      }
+
+
+
+});
+
+
+
+
+app.listen(PORT,()=>{
+    console.log(`Server is running at http://localhost:${PORT}`);
+});

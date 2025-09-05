@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #Mydiv{
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+            overflow: auto;
+        }
+
+        .content{
+            border: 1px solid brown;
+           
+            height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to events</h1>
+    <button id="mybutton">Click me</button>
+
+    <input id="myInput" placeholder="Type something"><br><br>
+
+    <div id="Mydiv">
+        <div class="content"></div>
+    </div>
+
+    <script>
+        const button = document.getElementById("mybutton")
+        const input = document.querySelector('#myInput')
+        const div = document.querySelector('#Mydiv')
+
+        // function handle(){
+        //     alert('Button is clicked');
+        // }
+        // button.addEventListener('click',handle);
+
+
+        // function handleMouseover(){
+        //     const div = document.querySelector('#Mydiv')
+        //     div.style.backgroundColor='red'
+        // }
+        // div.addEventListener('mouseover',handleMouseover)
+
+
+        // function handleMouseout(){
+        //     const div = document.querySelector('#Mydiv')
+        //     div.style.backgroundColor='yellow'
+        // }
+        // div.addEventListener('mouseout',handleMouseout)
+
+
+        // function handleScroll(){
+        //     console.log('Scrolled')
+
+        // }
+        // div.addEventListener('scroll',handleScroll)
+
+
+        //Keypress-- which key is pressed 
+        // function handlekeyPress(event){
+        //      console.log('Key Pressed :' + event.key)
+        // }
+        // input.addEventListener('keypress',handlekeyPress)
+
+        // function handleKeyUp(event){
+        //     console.log('Key released: '+ event.key)
+        // }
+        // input.addEventListener('keyup',handleKeyUp)
+
+        function handleChnage(event){
+             console.log('Final Input:' + event.target.value);
+        }
+        input.addEventListener('change',handleChnage)
+
+
+
+
+
+        </script>
+</body>
+</html>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="circle" style="width: 50px; height: 50px; border-radius: 50%; background-color: red; position: absolute;">
+
+    </div>
+
+
+    <script>
+        const circle = document.getElementById("circle");
+
+        //Touch start - for our mouse-- mouseDown
+        circle.addEventListener("mousedown", function(event){
+            console.log("Mouse Down - touch the circle")
+            document.addEventListener("mousemove",onMouseMove)
+        })
+
+        //Function to move the mouse 
+        function onMouseMove(event){
+            circle.style.left = event.pageX - 25 + "px";
+            circle.style.top = event.pageY -25 + "px"
+            console.log("Mouse Moving- mouse move event")
+
+        }
+
+        //For mouse up(stop movinng - touchend)
+        document.addEventListener("mouseup",function(){
+            console.log("Mouse up is stop moving");
+            document.removeEventListener("mousemove",onMouseMove);
+        })
+
+    </script>
+</body>
+</html>

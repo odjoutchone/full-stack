@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            margin: 50px;
+            background-color: #f4f4f4;
+        }
+
+        h1{
+            color:#333
+        }
+
+        .choices{
+            display: flex;
+            justify-content: center;
+            margin:  20px 0;
+        }
+
+        .choices button{
+            padding: 15px;
+            margin: 10px;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: transform 0.2s ease-in-out;
+            /* transition: means chnages; */
+        }
+
+        .choices button:hover{
+            transform: scale(1.1);
+        }
+
+
+        .rock { background-color: #ffcc00;}
+        .paper { background-color: #66ccff;}
+        .scisscor { background-color: #ff6666;}
+
+        #result{
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .scoreboard{
+            margin-top: 30px;
+            font-size: 18px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            display: block;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+        } 
+
+        .reset{
+            margin-top: 20px;
+            padding: 10px 15px;
+            font-size: 16px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .reset:hover{
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rock Paper Scissor Game</h1>
+    <div class="choices">
+        <!-- windows + .  -- emoji or emojipedia -->
+        <button  class="rock" onclick="playGame('rock')">💎ROCK</button>
+        <button class="paper" onclick="playGame('paper')">PAPER</button>
+        <button  class="scisscor"  onclick="playGame('scissors')">SCISSOR</button>
+        
+    </div>
+
+    <p id="result">Chose an option to start the game</p>
+
+    <div class="scoreboard">
+          <p><strong>SocreBoard</strong></p>
+          <p>Wins :<span id="wins">0</span></p>
+          <p>Losses :<span id="losses">0</span></p>
+          <p>Draws :<span id="draws">0</span></p>
+    </div>
+
+    <button class="reset" onclick="resetGame()">Restart Game➿</button>
+
+    <script>
+
+       let wins =0
+       let losses = 0;
+       let draws =0;
+
+
+
+
+        function playGame(userChoice){
+            const choices = ['rock','paper','scissors'];
+            const computerChoice = choices[Math.floor(Math.random()*3)]
+            
+            let resultMessage = '';
+
+            if(userChoice === computerChoice){
+                resultMessage = `IT IS A DRAW you both use ${userChoice}`;
+                draws++; //++ it will increased the value by 1
+            }else if(
+                (userChoice === 'rock' && computerChoice === 'scissors') ||
+                (userChoice === 'paper' && computerChoice === 'rock')  ||
+                (userChoice === 'scissors' && computerChoice === 'paper')
+            ){
+                resultMessage = `YOU WIN! ${userChoice} beats ${computerChoice}`;
+                wins++;
+            } else {
+               resultMessage = `YOU LOSE! ${computerChoice} beats ${userChoice}`;
+               losses++
+            }
+
+            document.getElementById('result').innerHTML = resultMessage
+            document.getElementById('wins').innerHTML = wins
+            document.getElementById('losses').innerHTML = losses
+            document.getElementById('draws').innerHTML = draws
+
+        }
+
+        function resetGame(){
+            wins = 0;
+            losses =0;
+            draws =0;
+
+            document.getElementById('result').innerHTML = "Game reset! Play Agian"
+            document.getElementById('wins').innerHTML = wins
+            document.getElementById('losses').innerHTML = losses
+            document.getElementById('draws').innerHTML = draws
+
+
+        }
+        
+    </script>
+</body>
+</html>

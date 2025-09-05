@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class TreeNode{
+
+             constructor(data){
+                  this.data = data;
+                  this.children = [];  
+             }
+
+             addChild(childNode){
+                   this.children.push(childNode)
+             }
+        }
+
+        let root = new TreeNode('Batch 6')
+        let subfolder1 = new TreeNode('day35-DSA')
+        let subfolfer2 = new TreeNode('javascript')
+        let subfile1 = new TreeNode('tree.html')
+        let subfile2 = new TreeNode('api.html')
+
+        root.addChild(subfolder1);
+        root.addChild(subfolfer2);
+
+        subfolder1.addChild(subfile2);
+        subfolfer2.addChild(subfile1);
+
+
+        console.log(root)
+
+    </script>
+</body>
+</html>

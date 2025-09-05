@@ -1,0 +1,113 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img{
+           position: absolute;
+           left: 0px;
+           top: 0px;
+           z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: white;">Hello guys</h1>
+    <img src="../day8/OIP1.jpg">
+    <p style="color: white;">Beasce zundex imag has value -1 it will place behind the tex</p>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .grid{
+            display: grid;
+            background-color: blue;
+            font-family: Arial, Helvetica, sans-serif;
+            padding:20px;
+            color:white;
+            grid-template-columns: repeat(4, 1fr);
+                                /* repeat(no of coumns,size of each column in f3) */
+            grid-gap: 15px;              
+        }
+
+        .item{
+            background-color: lightsalmon;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid black;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+ 
+    <div class="grid">
+        <div class="item">Cake Indgredient</div>
+        <div class="item">🎂 💵:💲10</div>
+
+        <div class="item">Cookies Indgredient</div>
+        <div class="item">🎂 💵:💲2</div>
+
+        <div class="item">Pastry Indgredient</div>
+        <div class="item">🍰 💵:💲5</div>
+
+
+
+        <div class="item">Cake Indgredient</div>
+        <div class="item">🎂 💵:💲10</div>
+
+        <div class="item">Cookies Indgredient</div>
+        <div class="item">🎂 💵:💲2</div>
+
+        <div class="item">Pastry Indgredient</div>
+        <div class="item">🍰 💵:💲5</div>
+    </div>
+        
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         .flex{
+            display: flex;  /* declare the div as flexible */
+            justify-content: space-between;
+            background-color: lightyellow;
+            padding: 20px;
+            flex-direction: row-reverse;
+         }
+
+         .item{
+            background-color: lightcoral;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+            flex: 1; 
+            /* takes all the item eqaul space */
+         }
+    </style>
+</head>
+<body>
+
+    <div class="flex">
+        <div class="item">CAKES</div>
+        <div class="item">COOKIES</div>
+        <div class="item">PASTRY</div>
+    </div>
+
+</body>
+</html>

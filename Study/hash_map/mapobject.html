@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Map object - Key(left) ,Value(right) pair
+        const fruits = new Map();
+
+        fruits.set("Mango",20)
+
+        fruits.set("guava",40)
+
+        fruits.set("kiwi",60)
+
+        fruits.set("oranges",80)
+
+        console.log(`Value of Kiwi is ${fruits.get("kiwi")}`);  // get("KeyName")
+
+        console.log("Key of Object fruits are:")
+        console.log(fruits.keys())
+        
+        console.log("Values of Object fruits are:")
+        console.log(fruits.values())
+
+        console.log(`Fruits has Appless ${fruits.has("apples")}`)
+
+       
+
+        //Delete any 1 data
+        console.log(`Deleting oranges from fruits ${fruits.delete("oranges")}`)
+
+        console.log(fruits.entries())
+
+
+        //clear()-delete everything
+        console.log(`Removing All fruits ${fruits.clear()}`)
+
+        console.log(fruits)
+
+
+    </script>
+</body>
+</html>

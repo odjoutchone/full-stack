@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //CALLBACK- CALLBACK IS FUNCTION AND IT IS PASSED AS PARAMETER INSIDE ANOTHER FUNCTION
+
+        function doHomeWokr(subject,callback){
+            console.log(`Doing home wokr for ${subject}...`)
+            callback();
+        }
+
+         doHomeWokr("Math",function(){
+            console.log("Finished Homewokr");
+        });
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function greet(name,callback){
+            console.log("Hii " + name )
+            callback();
+        }
+
+        greet("Sylvester",function(){
+            console.log("callback function is called")
+        })
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Step1: setting timer for microwave
+
+        function setTimer(callback){
+            console.log("Baking cookies in oven");
+
+
+         //step 2- Wait for 10 min till it get Baked
+         //Timer to function- setTimeout()
+         //1000-1sec...
+          //syntax
+        //  setTimeout( function(){
+
+        //  },time-in sec  )
+
+        setTimeout(function(){
+          console.log("Cookies are ready");
+          callback();
+        },10000);  
+
+        }
+
+        function takeOutCookies(){  //callbackFunction
+            console.log("Taking out Cookies from oven")
+        }
+
+        setTimer(takeOutCookies);
+
+
+        console.log("doing sme other thing while cookies are baking")
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log("Step 1:  get a bread");
+        console.log("Step 2:  Apply butter");
+        console.log("Step 3:  Stuffing");
+        console.log("Step 4:  Cover it with another bread");
+        
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="startTask()">Start Task</button>
+    <script>
+        
+        function startTask(){
+            console.log("Step 1: Boiling Water (this is will tak 5 sec)")
+
+
+            setTimeout(()=>{
+                console.log("Step 2:Water is ready")
+            },5000);  //wait for 5 sec
+
+            console.log("Step 3:While waiting for water to boil, doing other task")
+        }
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+         "use strict"
+         //Rules should be followed
+      
+         function fun(){
+            
+          let  message ="hello"
+            console.log(message)
+        }
+        fun()
+    </script>
+</body>
+</html>

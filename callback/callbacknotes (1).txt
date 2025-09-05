@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Js code
+        
+        name="hii"
+        name="abc"
+        console.log(name);   
+        //enter js code has to follow strict mode
+
+        function fun(){
+            "use strict"
+          let message = "Hello"
+            console.log(message);
+        }
+        fun();
+
+        
+        
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Synchornouse programmimg - step by step
+        //Task 1- Make sandwich
+        console.log("Step1: Get bread")
+        console.log("Step2: Applying butter")
+        console.log("Step3: Stuffing")
+        console.log("Step4: Cover it with bread")
+
+        //task2
+        function fun(){
+            console.log(2+2)
+        }
+        fun()
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="startTask()">start task</button>
+    <script>
+        function startTask(){
+            console.log("Step 1: Downloading a movie");
+
+            //Timer to function
+            // setTimeout(function(){
+
+            // } ,time)  // 1000-1sec
+
+            setTimeout(()=>{
+                console.log("Step 2: Downloaded Completed")
+            },5000);
+
+            console.log("Step 3: Making Presentaion while movie is getting downloaded")
+
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Callback :1. callback is function and 2.callback is passed as paramter into another fucntion
+
+          function doHomeWork(subject,callback){
+            console.log(`Doing Homework for ${subject}`);  //Template string
+            callback();  //calling the callback function inside main 
+          }
+          doHomeWork("Math",function(){
+            console.log("Finished Homwork");
+          });
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function greet(name,callback){
+            console.log("hiii" + name)
+            callback();
+        }
+        greet("Neetu",function(){
+            console.log("Call back function is called")
+        })
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function setTimer(callback){
+            console.log("Baking Cookies in Oven....")
+
+            setTimeout(function(){
+               console.log("Cookies are baked");
+               callback();
+            },10000); //10 sec
+
+            
+        }
+
+
+        function takeOutCookies(){   //Friend will take out cookies
+            console.log("Taking cookies out of oven");
+        }
+
+        setTimer(takeOutCookies);  //takeOutcookies is my callback funtion
+
+        console.log("Doing other things while cookies are baking");
+    </script>
+</body>
+</html>

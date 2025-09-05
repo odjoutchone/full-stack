@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+.    <script>
+     //Classes and Object
+     class Queue{  //blueprint of my stack
+
+          constructor(){
+                  this.item=[]
+          }
+
+          //Operations- Method
+
+          //1.Add an  item/data to stack
+          enqueue(element){
+            this.item.push(element)
+          }
+
+
+          dequeue(){   // Remove the data -FIFO
+
+          if(this.isEmpty())  return "UnderFlow";   //UnderFlow means when you try to pop the data from empty stack
+           
+          return this.item.shift();  //FIFO
+
+          }
+
+           //Show the data at front
+          front(){
+            if(this.isEmpty()) return "No Element in the Queue"
+                 
+             return this.item[0];  //Value of first index
+          }
+
+          //to check stack is empty or not
+          isEmpty(){
+                return this.item.length == 0;
+          }
+
+          size(){
+            return  this.item.length
+          }
+
+     }
+
+   
+      let customersSupport = new Queue();
+   
+      customersSupport.enqueue("Customer 1")
+      customersSupport.enqueue("Customer 2")
+      customersSupport.enqueue("Customer 3")
+      customersSupport.enqueue("Customer 4")
+
+      console.log(customersSupport.dequeue())
+      console.log(customersSupport)
+      console.log(customersSupport.size());
+
+     
+      //console.log(customersSupport.size());
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //doucmnet.write()  -- to print the output on screen
+
+        function myfun(){
+            var abc="Hii guys i am from document"
+            
+            document.write(abc)
+        }
+        myfun();
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+          //alert()-- to show output as pop up msg
+
+          function myfun(){
+            var abc="Hii I am pop up";
+            
+            //console.log(abc)
+            
+            alert(abc);
+        }
+        myfun();
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Javascript Input output example</h1>
+
+    <button onclick="handleInputOutput()">Click me</button>
+
+    <script>
+        //Input from user by using prompt
+
+        function handleInputOutput(){   //task
+
+        const userName = prompt('Enter your Name....')
+
+        //Output
+        alert('Hello ' + userName +  ' Welocme to my Website');
+
+        document.write(userName);
+
+        console.log('User name entered :' + userName);
+
+        }
+
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="myH">Hello learners</h1>
+
+    <p id="myP"></p>
+
+    <button onclick="myFun()">Click me to change heading</button>
+
+    <script>
+        function myFun(){
+            var xyz = "Welcome to Inner Html";
+
+            var abc= "WELCOME TO JS"
+            
+            // 1. Select H1 tag by method call as getElementById()
+            //Body refers as document in js
+
+            const  Hi = document.getElementById("myP")
+
+            const ele = document.getElementById("myH");
+
+            //innerHtml-chnange or add the data of any Any HTML tag/Element directly from js
+            
+            Hi.innerHTML = abc
+            
+            ele.innerHTML = xyz
+
+
+
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<script>
+
+    if(window.confirm('Are you sure ?' ,"ok" ,"cancel")){
+
+        document.write('WELCOME ONBOARD')
+    }else{
+        document.write('Better luck next time')
+    }
+</script>
+
+
+</body>
+</html>

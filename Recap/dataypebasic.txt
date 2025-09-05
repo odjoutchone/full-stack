@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //DATA TYPE
+
+        //1. STRING = "Everything under double quotes"
+        var a = "pavan";
+        console.log(typeof(a))  //typeof() which data type;
+
+        //2NUMBER 
+        var age = 32.0;
+        console.log(typeof(age));
+
+        //3.Boolean: True OR False
+        var xyz = true;
+        console.log(typeof(xyz));
+
+        //4. Undefined: No value has been assigned
+        var x;
+        console.log(typeof(x));
+
+        //5.Null
+        var y = null;
+        console.log(typeof(y));
+
+        //BigInt - Bigger Integer
+        var distancebetweensunandearth = 437657365337437n;  //n notaion added to last
+        console.log(typeof(distancebetweensunandearth));
+
+        //Symbol: Unique ID
+        var c = Symbol(45);
+        console.log(typeof(c));
+
+
+        //TYPES OF VARIABBLE - var , let , const
+
+
+        var b="Hello"
+        var b="Hello GUys"
+        console.log(b);
+
+        const z = "Hii"  // fix Valued
+
+        
+
+
+
+
+
+        </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Array - [] sqaure bracket ,Index No always start with 0
+
+        // var xyz = ["vikash","vani","Arpit",1,21,33,true]
+        // //no of data = 7
+        // //length of array =  Total no of data :  7
+        // console.log(typeof(xyz)); // 
+        // console.log(Array.isArray(xyz));  True
+        // console.log(xyz.length);
+
+        // console.log(xyz[2]);
+        //console.log(xyz[7]); // undefined
+
+
+
+        //OBJECT : - IT IS USED TO STORE COLLECTION OF DATA
+        //OBJECT  {} currly bracket 
+        //FORMAT - key(left):value(right) pair
+
+        var obj = {
+     //key:value
+         name:'Ronaldo',
+         club:'Man Utd',
+         JerseyNo: 7
+
+
+        }
+        console.log(typeof(obj));
+        console.log(obj)
+        console.log(obj.club); // objectname.keyname = value 
+        console.log(obj.JerseyNo)
+        console.log(Object.keys(obj))
+
+        
+
+
+
+    </script
+</body>
+</html>

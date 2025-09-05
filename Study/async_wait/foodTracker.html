@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        #status{
+            font-size: 20px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        #orderBtn{
+            padding: 10px;
+            margin-top: 20px;
+           cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Online Food order Tracker</h1>
+    <button id="orderBtn">Place Order</button>
+    <p id="status">Waiting for Order...</p>
+
+    <script>
+        function PlaceOrder(callback){
+         
+            setTimeout(()=>{
+                    callback("✅Order placed")
+            },2000)
+        }
+
+
+        function prepareOrder(callback){
+         
+         setTimeout(()=>{
+            callback("🍗Food is Preparing")
+         },3000)
+     }
+
+
+     function OutofDelivery(callback){
+         
+         setTimeout(()=>{
+            callback("🚲Out of Delivery..")
+         },4000)
+     }
+
+
+
+     function Deliverd(callback){
+         
+         setTimeout(()=>{
+            callback("Delivered Enjoy your meal")
+         },5000)
+     }
+
+
+     document.getElementById("orderBtn").addEventListener("click" , function(){
+
+       let statusText = document.getElementById("status");
+
+       PlaceOrder(function(status){
+           statusText.innerHTML = status;
+
+             prepareOrder(function(status){
+                statusText.innerText = status
+             
+                OutofDelivery(function(status){
+                statusText.innerText = status
+            
+                Deliverd(function(status){
+                statusText.innerText = status
+                     });
+
+                });
+                });
+               });
+
+     });
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //CALLBACK- CALLBACK IS FUNCTION AND IT IS PASSED AS PARAMETER INSIDE ANOTHER FUNCTION
+
+        function doHomeWokr(subject,callback){
+            console.log(`Doing home wokr for ${subject}...`)
+            callback();
+        }
+
+         doHomeWokr("Math",function(){
+            console.log("Finished Homewokr");
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

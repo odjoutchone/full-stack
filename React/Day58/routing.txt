@@ -1,0 +1,151 @@
+const About = ()=>{
+    return(
+        <div>
+            <h1>About Page</h1>
+            <p>This is About Page</p>
+        </div>
+    );
+};
+
+export default About
+
+const Contact = ()=>{
+    return(
+        <div>
+            <h1>Contact Page</h1>
+            <p>You can reach us at This No:+656576</p>
+        </div>
+    );
+};
+
+export default Contact
+
+const Home = ()=>{
+    return(
+        <div>
+            <h1>Home Page</h1>
+            <p>Welcome To Home Page</p>
+        </div>
+    );
+};
+
+export default Home
+
+const NotFound = ()=>{
+    return(
+        <div>
+            <h1>404 Page Not found</h1>
+            <p>Opps! This Page You are looking for doesnt exit</p>
+        </div>
+    );
+};
+
+export default NotFound
+
+--------
+import {NavLink} from "react-router-dom"
+import "./Navbar.css"
+
+const Navbar = ()=>{
+
+    return(
+        <nav>
+            <ul>
+                <li>
+                    <NavLink to="/" activeClassName="active" exact>
+                     Home
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink to="/about" activeClassName="active" exact>
+                     About
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink to="/contact" activeClassName="active" exact>
+                     Contact
+                    </NavLink>
+                </li>
+            </ul>
+        </nav>
+    )
+
+
+
+
+}
+export default Navbar
+
+.css
+
+nav{
+    background-color: #333;
+    padding: 1rem;
+}
+
+ul{
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+}
+
+li{
+    margin-right: 1rem;
+}
+
+a{
+    color: white;
+    text-decoration: none;
+}
+
+.active{
+    font-weight: bold;
+    color: yellow;
+}
+
+-------
+
+import Navbar from "./Navbar"
+
+function App(){
+  return(
+    <div>
+    <Navbar />
+    </div>
+  )
+}
+
+export default App
+
+
+----
+main.jsx
+
+
+import React from "react"
+import ReactDOM from "react-dom/client"
+import App from "./App"
+import Home from "./pages/Home"
+import About from "./pages/About"
+import Contact from "./pages/Contact"
+import NotFound from "./pages/NotFound"
+import { BrowserRouter as Router,Route,Routes } from "react-router-dom"
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    
+    
+<Router>
+     <App />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+</Router>
+
+  </React.StrictMode>,
+)

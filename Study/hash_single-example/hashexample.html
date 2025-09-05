@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: linear-gradient(to right,#fbc2eb,#a6c1ee);
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container{
+            background: white;
+            padding: 2rem;
+            border-radius:20px ;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+        input{
+            padding: 0.5rem;
+            width: 70%;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        button{
+            padding: 0.5rem 1rem;
+            margin-left: 1rem;
+            background-color: #6a11cb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+
+        #output{
+            margin-top: 1rem;
+            font-size: 1,3rem;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Emoji Dictionary</h1>
+        <input type="text" id="emojiInput" placeholder="Type and emoji or word.." >
+        <button onclick="searchEmoji()">Search</button>
+        <p id="output"></p>
+    </div>
+
+    <script>
+        //This is your "hash table " using js OBJECT
+        const emojiDict={
+            "🍕":"Pizza - A cheesy delight!",
+            "🎮":"Game Controller- Lets play",
+            "🐱":"Cat -A cute little kitten",
+            "♥":"Heart - Love and affection"
+        };
+
+        //Reverse Dictionary
+        const wordDict={
+            pizza: "🍕",
+            game: "🎮",
+            cat: "🐱",
+            heart: "♥",
+        };
+
+
+
+
+        function searchEmoji(){
+            const input = document.getElementById("emojiInput").value.trim();
+            const output = document.getElementById("output");
+
+
+            if(emojiDict[input]){
+                output.textContent = emojiDict[input]
+            } else if(wordDict[input.toLowerCase()]){
+                const emoji = wordDict[input.toLowerCase()]
+                output.textContent = `${emoji} -- ${emojiDict[emoji]}`
+            }else{
+                output.textContent ="Sorry we dont have that emoji"
+            }
+        }
+    </script>
+</body>
+</html>

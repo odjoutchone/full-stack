@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //async function which help us to do ayschornous programming
+
+        //await- it is used as waiting period to fetch the data from api
+        //fetch-it is used to get the data frpm api
+
+        fetch('https://randomuser.me/api/')
+
+        //2 possibiity resolve or rejected
+
+        .then(response=>response.json())
+       // .json() is method which help us to convert the response into human redable format
+
+       //Print the op
+       .then(data=>console.log(data))
+
+        .catch(error=>console.log('Error',error));
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+      async  function getUserData(){
+              
+            try{
+                //Trying to get the data
+          
+                let response = await fetch('https://randomuser.me/api')
+
+                let data =  await response.json()
+
+                console.log(data)
+
+            }
+            catch(error){
+                //is responsible to to catch all types of aerror
+                console.log('ERROR',error);
+
+            }
+
+        }
+        getUserData()
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        async function fetchDog(){
+            try{
+
+                let response = await  fetch('https://dog.ceo/api/breeds/image/random')
+
+                let data    = await response.json()
+                console.log(data); //Print Entire
+                console.log(data.message);
+
+
+            }
+            catch(error){
+               console.log('ERROR FETCHIng',error)
+            }
+        }
+        fetchDog();
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Randome Dog IMAGE</h1>
+    <button onclick="fetchDog()">Get Image </button>
+    <img src="" id="dogImage" width="250">
+
+    <script>
+           async function fetchDog(){
+            try{
+
+                let response = await  fetch('https://dog.ceo/api/breeds/image/random')
+
+                let data    = await response.json()
+                document.getElementById("dogImage").src = data.message;
+             
+
+
+            }
+            catch(error){
+               console.log('ERROR FETCHIng',error)
+            }
+        }
+       
+    </script>
+
+</body>
+</html>

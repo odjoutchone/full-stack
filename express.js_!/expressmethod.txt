@@ -1,0 +1,50 @@
+//Import the Express Module
+const express = require('express')
+
+//Create an instance of an EXpress
+const app = express();
+
+//Use express.json()
+app.use(express.json());
+
+//Dummy data: a list a books
+let books = [
+    {id:1,title:'Book one',author:'author one'},
+    {id:2,title:'Book Two',author:'author Two'}
+];
+
+//Define the port Number
+const PORT = 3000;
+
+//Setting up The Routes/path
+app.get('/books',(req,res)=>{  // www.onlinelib.com/books-- he wants to see the list  of books
+    res.json(books)
+})
+
+//Post: Add a new Book
+app.post('/books',(req,res)=>{
+    const newBook  = req.body;
+    newBook.id = books.length + 1;
+    books.push(newBook);
+    res.status(201).json(newBook)
+
+});
+
+
+//Put:
+
+
+//Delete - Delete a data
+app.delete('/books/:id',(req,res)=>{
+    const bookId = parseInt(req.params.id);
+    books = books.filter(b => b.id !== bookId)
+
+    res.status(204).send();
+});
+
+app.listen(PORT,()=>{
+    console.log(`Server is running at http://localhost:${PORT}`)
+});
+
+
+

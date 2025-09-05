@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        async function getMovie(movieName){
+
+            let url = `http://www.omdbapi.com/?t=${movieName}&apikey=a6606658`;
+
+            try{
+
+                //step 1 : fetching the data
+                let response = await fetch(url)
+                let data = await response.json()
+
+                // console.log(data);
+                //Response - it is used to check if the API is responding or not
+                if(data.Response == "True"){
+                    console.log("Title: " + data.Title)
+                    console.log("Year of Released: " + data.Year)
+                    console.log("Discription " + data.Plot)
+                    console.log("Image: " + data.Poster)
+                }else{
+                    console.log("Movie Not Found")
+                }
+                
+
+
+            }
+            catch(error){
+                   console.log("error fetching movie:",error);
+            }
+
+
+        }
+        getMovie("3 idiots");
+        
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Movie Search</h1>
+    <input type="text" id="movieInput" placeholder="Enter movie Name">
+    <button onclick="getMovie()">Search Movie</button>
+
+    <!-- Result -->
+     <h2 id="title"></h2>
+     <img src="" id="poster" width="200">
+     <button><a href="#" id="trailerLink" target="_blank">Watch Trailer</a></button>
+
+     <script>
+       
+        async function getMovie(){
+
+            
+
+            try{
+
+                let movieName = document.getElementById("movieInput").value
+
+                if(!movieName){
+                    alert('Please enter movie name')
+                    return;
+                }
+
+
+
+
+                let url = `http://www.omdbapi.com/?t=${movieName}&apikey=a6606658`;
+                //step 1 : fetching the data
+                let response = await fetch(url)
+                let data = await response.json()
+
+                if(data.Response === "False"){
+                    alert("Movie not found ");
+                }
+
+                document.getElementById("title").innerText = data.Title;
+                document.getElementById("poster").src = data.Poster;
+
+                //Create a youtube link
+                let youtubeSearch = ` https://www.youtube.com/results?search_query=${data.Title}+trailer`;
+                document.getElementById("trailerLink").href = youtubeSearch
+
+              
+
+
+            }
+            catch(error){
+                   console.log("error:",error);
+            }
+
+
+        }
+       
+     </script>
+</body>
+</html>

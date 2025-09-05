@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log(location.href)
+        location.href("https://www.amazon.com")
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log(navigator.appVersion)
+        console.log(navigator.appName)
+        console.log(navigator.language)
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       //windows object model - information related to window
+
+        console.log(window.innerHeight)
+        console.log(window.innerWidth)
+        window.alert('Hii')
+        window.prompt('Enter your name')
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log("Pi :"  , Math.PI);   // help you to give the value of pi
+        console.log("Sqaure Root of 2 :" ,Math.SQRT2);  //sqaure root of 2
+        console.log("16 to the power of 4 :" , Math.pow(16,4));  //pow(Number,power)
+        console.log("Sqaure of any Number :" , Math.sqrt(625435));
+
+        console.log(Math.ceil(8.3)) //ceil convert to nearesr higher whole number
+
+        console.log(Math.floor(6.9)) //  it rounds down to nearest lower integer (6.9) 6 is base number .9 decimaical
+        console.log(Math.floor(-4.7))  // -5
+
+
+        //ROUND OFF base value > 0.5 > next value
+        console.log(Math.round(4.6)) //  next number - 5
+        console.log(Math.round(4.4)) //  base number -- 4
+        console.log(Math.round(4.5))  // next number
+
+        </script>
+</body>
+</html>

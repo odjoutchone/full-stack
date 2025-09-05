@@ -1,0 +1,25 @@
+const express = require('express')
+// Hey bring in the Express tool so i can use in my Project
+const app = express()
+
+app.get('/' ,(req,res)=>{
+    res.send('Hello guys');
+});
+
+app.listen(3000,()=>{
+    console.log('Server is running http://localhost:3000');
+});
+
+
+const os = require('os');
+// Hey npm i want/have requirment to use os module inside my project
+
+console.log("CPU architecture " + os.arch());
+
+console.log("Free Memory " + os.freemem())
+
+console.log("Total Memory " + os.totalmem())
+
+console.log("Hostname :" + os.hostname())
+
+

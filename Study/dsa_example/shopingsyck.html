@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container{
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h1{
+            text-align: center;
+            color: #333;
+        }
+
+        .input-section,.actions {
+            display: flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-bottom: 20px;
+            justify-content: center;
+
+        }
+
+        input{
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        button{
+            padding: 10px 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #5c67f2;
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        button:hover{
+            background-color: #3d4ae3;
+        }
+
+        #cartList{
+            list-style: none;
+            padding: 0;
+        }
+
+        #cartList li{
+            background: #eef2ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🛒Shoppin Cart Manager</h1>
+
+        <div class="input-section">
+            <input type="text" id="itemName" placeholder="Item Name" />
+            <input type="number" id="itemPrice" placeholder="Price ($)" />
+            <button onclick="addItem()">Add</button>
+            <button onclick="removeItem()">Remove (LAST)</button>
+        </div>
+
+        <div class="actions">
+            <input type="text" id="searchInput" placeholder="Search item Name" />
+            <button onclick="searchItem()">search</button>
+            <button onclick="sortByName()">sort Name</button>
+            <button onclick="sortByPrice()">Sort Price</button>
+            <button onclick="resetCart()">Reset</button>
+        </div>
+
+        <ul id="cartlist"></ul>
+    </div>
+
+
+    <script>
+        let cart = [];
+
+        function renderCart(){
+       const list = document.getElementById("cartlist"); //selected ul
+          list.innerHTML= "";
+
+
+
+          cart.forEach(item=>{
+            const li = document.createElement("li");
+            li.innerHTML = `${item.name} -- $${item.price}`;
+            list.appendChild(li);
+          });
+        }
+
+        function addItem(){
+            const name = document.getElementById("itemName").value;
+            const price =  parseFloat(document.getElementById("itemPrice").value);
+
+            if(!name || isNaN(price)){
+                alert("Please enter valid name and price");
+                return;
+            }
+
+            cart.push({name , price})
+            renderCart();
+
+            document.getElementById("itemName").value=""
+            document.getElementById("itemPrice").value=""
+        }
+
+
+        function removeItem(){
+            if(cart.length === 0){
+                alert("Cart is empty!")
+                return;
+            }
+
+            cart.pop();
+            renderCart(); 
+        }
+
+
+        function searchItem(){
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            const found = cart.find(item=> item.name.toLowerCase() === query);
+
+            if(found){
+                alert(`Found : ${found.name} --- $${found.price}`)
+            }else{
+                alert("Item not found in cart")
+            }
+        }
+
+       function sortByName(){
+        //use javascript in built - sort()
+        cart.sort((a,b)=>{
+            return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+        });
+        renderCart()
+       }
+
+       function sortByPrice(){
+        cart.sort((a,b)=>a.price - b.price);
+        renderCart();
+       }
+
+        function resetCart(){
+            cart = []
+            renderCart()
+        }
+
+    </script>
+</body>
+</html>

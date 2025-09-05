@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>Random Cat Image</h1>
+     <button onclick="fetchCatImage()">Get Cat Image</button>
+     <br><br>
+     <img id="catImage" src="" alt="Cat will appear" width="300">
+
+
+
+    <script>
+
+      function fetchCatImage(){
+        //Step 1: fetch the API the data
+          fetch("https://api.thecatapi.com/v1/images/search")
+
+          .then(response=>response.json())
+          .then(data=>{
+            document.getElementById("catImage").src=data[0].url;
+          })
+
+          .catch(error=>console.log("Error:",error))
+
+      }
+    </script>
+</body>
+</html>

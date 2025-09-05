@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Step1: setting timer for microwave
+
+        function setTimer(callback){
+            console.log("Baking cookies in oven");
+
+
+         //step 2- Wait for 10 min till it get Baked
+         //Timer to function- setTimeout()
+         //1000-1sec...
+          //syntax
+        //  setTimeout( function(){
+
+        //  },time-in sec  )
+
+        setTimeout(function(){
+          console.log("Cookies are ready");
+          callback();
+        },10000);  
+
+        }
+
+        function takeOutCookies(){  //callbackFunction
+            console.log("Taking out Cookies from oven")
+        }
+
+        setTimer(takeOutCookies);
+
+
+        console.log("doing sme other thing while cookies are baking")
+    </script>
+</body>
+</html>

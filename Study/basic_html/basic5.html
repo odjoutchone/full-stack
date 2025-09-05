@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img id="myImage" onclick="ChangeImage()"  src="download.jpg" width="100" height="180">
+   <p>Note: CLICK THE LIGHT BULB TO TURN ON/OFF The LIGHT</p>
+
+   <script>
+
+   function ChangeImage(){   //Function help us to do the task
+
+   var bulb = document.getElementById("myImage");
+   bulb.src = (bulb.src.includes("bulbon")) ?    "download.jpg" : "bulbon.jpg";
+
+
+   }
+
+   </script>
+
+</body>
+</html>

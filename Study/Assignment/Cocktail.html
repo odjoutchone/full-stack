@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>Drinks Image</h1>
+     <button onclick="fetchDrinkImage()">Get Drinks Image</button>
+     <br><br>
+     <img id="drinkImage" src="" alt="Drink Image will appear" width="300">
+     <h2 id="drink"></h2>
+     <h3 id="alcoholic"></h3>
+
+
+    <script>
+
+      function fetchDrinkImage(){
+        //Step 1: fetch the API the data
+          fetch(" https://www.thecocktaildb.com/api/json/v1/1/random.php")
+
+          .then(response=>response.json())
+          .then(data=>{
+            document.getElementById("drinkImage").src=data.drinks[0].strDrinkThumb;
+            document.getElementById("drink").src=data.drinks[0].strDrink;
+            document.getElementById("alcoholic").src=data.drinks[0].strAlcoholic;
+          })
+
+          .catch(error=>console.log("Error:",error))
+
+      }
+    </script>
+</body>
+</html>

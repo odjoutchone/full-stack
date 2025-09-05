@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //numbers = [1,4,6]
+        // function addNumbers(...numbers){
+        //     let sum=0;
+        //     for(let num of numbers){
+        //         sum+=num;  //sum= sum + num; // 0+=1--> 1+=4-->5; 5+=6;  11
+        //     }
+        //     console.log("Total Sum: ",sum);
+
+        // }
+
+        // addNumbers(1,4,6);
+        // addNumbers(10,20,30,40,50,60,70,80,90);
+
+        function showFruits(first,second,...rest){
+            console.log("First Fruit",first)
+            console.log("second fruits",second);
+            console.log("Other fruits",rest);
+        }
+        showFruits("Apple","Banana","Mango","Orange","Grapes");
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="myForm" style="border: 1px solid black; margin: 10px; padding: 10px;">
+       Email:<input type="text" id="email"><br><br>
+       <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        //select the element
+        document.getElementById("myForm").onsubmit = function(event){
+          var email = document.getElementById("email").value; //fetch the value inside input
+
+          if(!email.includes('@gmail.com')){
+            alert("please write in gamil")
+            event.preventDefault()
+            
+          }
+        }
+        
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var b = "Sylvester"
+        console.log('This is the name:' + b);
+
+        console.log(`This is the name of  : ${b}`)
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // function add(a,b){
+        //     return a+b; //return me the value of a+b;
+
+        // }
+        // console.log(add(2,3));
+
+        //arrow functin
+        // const addArow = (a,b)=>a+b;
+        // console.log(addArow(4,5));
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let arr1 =['A','B','C']
+
+        let arr2=[4,5,...arr1]; //  ...copyarrayname
+        console.log(arr2);
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       // Global Scope- available everywhere
+
+       let house ="This is whole house"
+
+       function enterBedroom(){
+        //Local scope - Called inside the fucntion only
+        let bedroom = "This is my bedroom"
+
+         
+        if(true){  //if block
+            //Block scope
+            let drawer = "This is drawer isnide my bedroom";
+
+              console.log(house); // Yes
+              console.log(bedroom); //Yes
+              console.log(drawer); // yes
+
+          }
+
+
+        //   console.log(house); // Yes
+        //   console.log(bedroom); //yes
+        //   console.log(drawer); // NO
+
+
+       }
+       enterBedroom();
+       //console.log(house); 
+       //console.log(bedroom);//cnnot be called outside 
+       //console.log(drawer);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // let sum =(a,b)=>a+b
+        // console.log(sum(2,3))
+
+    //    let greet = function (){   //anonymouse fucntion is a fucntion without name
+    //         console.log("Hello world!")
+    //     }
+    //     greet()
+
+
+        //IIFE - immedialtely invoked function
+        
+        // (function(){
+        //     console.log("This run immeditaley");
+        // })
+        // ();
+
+
+        //Schedluing function
+        setTimeout(()=>{
+              console.log("this is after 2 sec")
+        },2000)
+
+   let interval =  setInterval(()=>{
+            console.log("this run after 2 sec")
+        },5000)
+clearInterval(interval)
+    </script>
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // var a=20;
+        // var b= 30
+        // const p = a>b? "A is greater ":"b os greater"
+        // console.log(p)
+
+
+        // var a=20;
+        // var b= 30
+        // const p = y>b? "A is greater ":"b os greater"
+        // debugger; 
+        // console.log(p)
+
+        // function mutiply(a){
+        //     return function(b){
+        //      console.log(a*b)
+        //     }
+        // }
+
+        // mutiply(2)(5)
+
+
+        const person={
+              name:"Alex",
+            greet:function(age){
+                console.log(`Hello my name is ${this.name} and ${age}`)
+            }
+
+        }
+
+
+
+        const anotherpreson ={
+            name:"Shaun"
+        }
+
+
+
+        // Ussing call method i am borrowing the function from greet
+
+       person.greet.call(anotherpreson,25); //no array in call
+
+
+
+        // const person={
+        //       name:"Alex",
+        //     greet:function(age,city){
+        //         console.log(`Hello my name is ${this.name} i am ${age} yr old and i am from ${city}`)
+        //     }
+
+        // }
+
+
+
+        // const anotherpreson ={
+        //     name:"Shaun"
+        // }
+
+        // person.greet.apply(anotherpreson,[25,"USA"]) //parameter value passed under array in APPLY METHOD
+
+    </script>
+</body>
+</html>

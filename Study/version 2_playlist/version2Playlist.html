@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(to right, #8360c3,#2ebf91);
+            color: white;
+            text-align: center;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           height: 100vh;
+           margin: 0;
+        }
+
+        .container{
+            max-width: 600px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px #fff;
+
+        }
+ 
+        h1{
+            text-align: center;
+            color: #ff5733;
+        }
+        .input-area{
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        input{
+            padding: 10px;
+            margin: 5px;
+            width: 80%;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        button{
+            padding: 10px 20px;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        #nowPlaying{
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        ul{
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li{
+            padding: 5px;
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Itunes🎶</h1>
+        <div class="input-area">
+           <input type="text" id="songName" placeholder="Enter Song Name">
+           <input type="text" id="songURL" placeholder="Enter Song URL">
+          <!-- <input type="file" id="songFile" accept="audio/*" /> -->
+           <button onclick="addSong()">Add Song</button>
+
+           <button onclick="playCurrent()">Play current</button>
+           <button onclick="playNext()">Play Next</button>
+        </div>
+        <h2>🎧Now Playing:</h2>
+        <div id="nowPlaying">No song playing yet</div>
+        <audio id="audioPlayer" controls style="margin-top: 20px;"></audio>
+
+        <h2>PlayList:</h2>
+        <div id="playlist"></div>
+    </div>
+
+    <script>
+        //Node structure
+        class SongNode{
+
+            constructor(name,url){
+              this.name=name;
+              this.url=url;
+              this.next=null;
+            }
+        }
+
+
+        //class SingleLinked Logic
+
+        class PlayList{
+
+            constructor(){
+                this.head=null;
+                this.current=null
+            }
+
+
+             add(name, url){
+                //new Node
+                const newSong = new SongNode(name,url);
+
+                if(!this.head){
+                    this.head = newSong;
+                    this.current = this.head
+                } else{
+                    let temp = this.head
+                     while(temp.next){
+                        temp = temp.next;
+                     }
+                     temp.next = newSong;
+
+                }
+                      alert (`Added: ${name}`)
+            }
+
+           playCurrent(){
+            if(this.current){
+                document.getElementById("nowPlaying").innerText = "Niw playing " + this.current.name;
+                const audio = document.getElementById("audioPlayer");
+                audio.src = this.current.url;
+                audio.play()
+            }else{
+                alert("No song to play")
+            }
+           }
+
+
+
+            //Play Next-
+           playNext(){
+               
+            if(this.current && this.current.next){
+                this.current = this.current.next
+                this.playCurrent()
+            } else if(this.current){   //last song
+                return "End of the Playlist"
+            } else{
+                return alert("no song in playlist");
+            }
+             
+           }
+
+
+           getCurrentSong(){
+            return this.current;
+           }
+
+           getAllsongs(){
+                 const songs = []
+                 let temp = this.head;
+                 while(temp){
+                    songs.push(temp);
+                    temp =temp.next;
+                 }
+                 return songs
+           }
+        }
+
+
+        const myPlaylist = new PlayList()
+
+        //DOM MANIPULATION
+
+        function updatePlayListDisplay(){
+          const playlistElement = document.getElementById("playlist");
+          playlistElement.innerHTML = "";
+
+
+          const songs = myPlaylist.getAllsongs();
+          songs.forEach(song =>{
+            const songElement = document.createElement("li");
+            songElement.textContent = song.name;
+            playlistElement.appendChild(songElement)
+          });
+        }
+       
+
+
+
+
+          function addSong(){
+           const name = document.getElementById("songName").value
+           const url = document.getElementById("songURL").value
+         //  const fileInput = document.getElementById("songFile");
+
+
+
+         if(name && url){
+            myPlaylist.add(name,url);
+            document.getElementById("songName").value=""
+            document.getElementById("songURL").value =""
+         }else{
+            alert("please enter song name")
+
+         }
+         updatePlayListDisplay()
+          }
+
+          function playCurrent(){
+            myPlaylist.playCurrent()
+            
+          }
+
+
+          function playNext(){
+            myPlaylist.playNext();
+            updatePlayListDisplay()
+          }
+
+      
+       
+    </script>
+</body>
+</html>

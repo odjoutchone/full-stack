@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<button onclick="handleInputOxxuput()">Click me</button>
+
+    <script>
+    //    var x=10
+    //    console.log(x)
+
+
+    //alert- pop up msg 
+    // function Yaw(){
+    //     var abc = "hii i am pop up msg"
+    //     alert(abc)
+    // }
+    // Yaw()
+
+
+    // function myFun(){
+    //     var abc = "hii guys i am from doucmnent.write printing on screen "
+    //     document.write(abc)
+    // }
+    // myFun()
+
+    
+
+    //INPUT STATEMENT
+
+    //1.Prompt
+    // const username = prompt('Enter your name?')
+
+    //2.confirm - ok and cancel
+
+    // if(window.confirm('Are you Sure?',"ok","cancel")){
+
+    //        document.write('Welcome on board')
+
+    // }else{
+    //     document.write('Better luck next time')
+    // }
+
+
+
+    //EXAMPLE
+    // function handleInputOxxuput(){
+    //     //Input from user-prompt
+    // const userName = prompt('Enter your Name :')
+
+    // //OUTPUT
+    // alert('Hello ' + userName + ' Welcome to Websitee');
+
+    // document.write(userName);
+
+    // console.log('User entered :' + userName);
+
+    // }
+
+
+    //Game: GUESS THE LUCKY NO FROM DICE - 1-6
+
+    let luckyNum = Math.floor(Math.random()*6)+1;
+    console.log(luckyNum)
+
+    //console.log(luckyNum);
+
+    while(true){
+          guess = prompt('Enter any Number from 1 to 6');
+
+          if(luckyNum == guess){
+             alert('You Won')
+             break;
+          }else{
+            alert('Butter luck next time')
+          }
+    }
+
+
+
+
+   
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Deposit , withdrawl , acc balance basic task  -method()
+
+        class Bankacc{
+
+             constructor(accno,name,balance){
+                this.accno = accno;
+                this.name = name;
+                this.balance = balance;
+        
+             }
+
+             deposit(accno,amount){  //paramter passed in method deposit - accno ,amount
+                //1000$ = 1000$ + 100$ == $ 1100
+                this.balance+=amount;  //balance = balance + amount
+                console.log(` Hii  ${this.name}  , ${amount} has been deposited in your Account`)
+               
+             }
+
+             accbalance(){
+             console.log( ` ${this.name} account Balance is  ${this.balance}`)
+             }
+
+
+             withdrawl(accno,amount){
+              //$1000 = $1000-$50  =  blance  $950 
+
+              if(this.balance>=amount){
+                this.balance-=amount; // balnace = balance - amount
+                console.log(` Hii  ${this.name}  , ${amount} has been withdrawl from your Account`)
+
+
+              }else{
+                   console.log('Sorry Insuffiecent fund')
+              }
+
+             }
+
+        }
+
+
+        //OBJECT 
+
+        let acc1 = new Bankacc(123,'Anand',0)
+
+        acc1.withdrawl(123,100000);
+
+        acc1.deposit(123,5000)
+
+        acc1.accbalance()
+
+        acc1.withdrawl(123,2500)
+
+        acc1.accbalance()
+
+
+
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //class- keyword  book- Classname
+        //class concept help us to build blueprint of anything
+
+        class book{
+
+              //constructor is a in build method od class
+              //we pass common properties insidee constructor
+              //(parameters,argument)
+
+                 constructor(title,author,yearPublished){
+
+                //   title="harray potter" --- not give me ouput
+                //   this.title = "Harry potter" -- give op
+                
+                //this - is used to get or fetch the value you pass on parameter of constructor
+                this.title = title
+                this.author= author
+                this.yearPublished=yearPublished
+
+
+                }
+
+
+              //Task - get the information of all books
+              //methodname()- similar like fucntion to perform the task
+
+              getSumarry(){
+                return ` ${this.title} by ${this.author} , published in:  ${this.yearPublished}`
+              }
+              
+              
+        }
+
+
+        //OBJECT - ENTITY
+        //OBJECT - IT IS USED to use class method ,should be decalred outside of the class
+
+        // new keyword and classname it converts our varibale into object
+        // var ,let , const abc  = new classname
+
+         const book1 = new book("Harry potter","Jk",1987);
+
+         const book2 = new book("Ratan Tata","tata",2000);
+
+         const book3 = new book("New book" , "XYZ" , 2005);
+
+
+      //To use method 
+      //syntax   objectname.methodname()
+
+      console.log(book2.getSumarry())
+      console.log(book1.getSumarry())
+    </script>
+</body>
+</html>

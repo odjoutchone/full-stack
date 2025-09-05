@@ -1,0 +1,161 @@
+useState: It Add sate to your component , example Like Tracking how many times a button is clicked
+
+useEffect: Runs code after rendering/API  , Fetch movie list from API when page will load
+
+useContext :Shares the value or function ,share Theme setting
+            across the whole website
+
+
+
+//1.useSate
+
+// import React,{useState} from "react";
+
+// function Counter(){
+//   const [count,setCount] = useState(0);
+
+//   return(
+//     <div>
+//     <h1>You clicked : {count}</h1>
+//     <button onClick={()=>setCount(count + 1)}>Click me</button>
+//     </div>
+    
+//   )
+// }
+
+// export default Counter;
+
+
+//2.useEffect
+// import React,{useEffect,useState} from "react";
+// function Movies(){
+//   const [movies,setMovies] = useState([])
+
+// useEffect(()=>{
+//   fetch('https://www.omdbapi.com/?s=spiderman&apikey=a6606658')
+//   //s--> given for seraching mutiple movies for same title
+//   .then(res=>res.json())
+//   .then(data=>setMovies(data.Search))
+// },[]) //empty array = run once
+
+
+
+
+//   return(
+//     <div>
+//       <h2>Spiderman collection movies</h2>
+//       <ul>
+//         {movies.map(movie => <li key={movie.imdbID}>{movie.Title}</li>)}
+//       </ul>
+//     </div>
+//   )
+// }
+
+// export default Movies
+
+
+//3 useContext:
+//1. createContext , Provider , useContext.
+
+// import React,{useContext,useState,createContext} from "react";
+
+// const ThemeContext = createContext();
+
+// function ThemeProvider({children}){
+// const [dark,setDark] = useState(false)
+// return(
+//   <ThemeContext.Provider value = {{dark,setDark}}>
+//     {children}
+//   </ThemeContext.Provider>
+// );
+// }
+
+// function Button(){
+//   const {dark,setDark} = useContext(ThemeContext);
+
+//   return(
+//     <button onClick={()=> setDark(!dark)}>
+//       Switch to {dark ? "Light" : "Dark"} Mode
+//     </button>
+//   );
+// }
+
+// function App(){
+//   return(
+//     <ThemeProvider>
+//       <Button />
+//     </ThemeProvider>
+//   )
+// }
+
+// export default App
+
+
+//Additional Hook
+//useRef(Focus Input): To access the Dom Element or store value that doesnt cause re-render
+// import React,{useRef,useEffect} from "react";
+
+// function FocusInput(){
+// const inputRef = useRef()
+
+// useEffect(()=>{
+//   inputRef.current.focus(); ///Focus the input when the page loads
+// },[])
+
+// return(
+//   <input ref={inputRef}  placeholder="Type something...." />
+// );
+// }
+// export default FocusInput
+
+
+//useMemo (Expensive calculation)
+// import React,{useState,useMemo} from "react";
+
+// function ExpensiveCalculator(){
+// const [count,setCount] = useState(0)
+
+// const expesinveCaluclation = useMemo( ()=>{
+//   console.log("Calculating ....")
+//   return count * 1000
+// } ,[count]);
+
+
+// return(
+//   <div>
+//     <h2>Value: {expesinveCaluclation} </h2>
+//     <button onClick={()=> setCount(count +1)}>Increment</button>
+//   </div>
+// );
+
+// }
+// export default ExpensiveCalculator
+
+
+
+import React,{useState,useCallback} from "react";
+
+function Child({onClick}){
+  console.log("Child rendered")
+  return <button onClick={onClick}>Child button</button>
+}
+
+
+function Parent(){
+  const [count,setCount] = useState(0)
+
+  const handleclick = useCallback(()=>{
+    alert("clicked")
+  },[])
+
+
+  return(
+    <div>
+      <Child onClick={handleclick}  />
+      <button onClick={()=>setCount(count+1)}>Increment</button>
+    </div>
+  )
+  
+}
+
+export default Parent

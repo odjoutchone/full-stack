@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="welcome-container">
+        <h2 id="message">Welcome!</h2>
+        <form id="nameForm">
+            <input type="text" id="username" placeholder="Enter your name" required>
+            <button type="submit">Submit</button>
+            </form>
+
+        <button id="logoutBtn" style="display: none;">Logout</button>    
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    margin-top: 100px;
+}
+
+#welcome-container{
+    border: 2px solid #333;
+    padding: 20px;
+    display: inline-block;
+    border-radius: 10px;
+}
+
+input{
+    padding: 8px;
+    margin-right: 10px;
+}
+
+button{
+    background-color: blue;
+    padding: 10px
+}
+
+button:hover{
+    background-color: blueviolet;
+}
+
+
+
+//check if the cookie already exits
+let cookies = document.cookie;
+let nameCookie = cookies.split("=")[1]; //get the name of cookies
+
+let message = document.getElementById("message");
+let form = document.getElementById("nameForm");
+let input =document.getElementById("username");
+let logoutBtn = document.getElementById("logoutBtn");
+
+
+//if the name is found in cookies
+if(nameCookie){
+    message.innerText="Welcome back " + nameCookie + "!";
+    form.style.display = "none"; // Hide the form
+    logoutBtn.style.display="inline";// show thw loggout
+}
+
+//When the form is submitted
+form.onsubmit = function(event){
+    event.preventDefault(); //Stop page reload
+
+    let userName = input.value;
+
+    //set a cookie
+    document.cookie = "user=" + userName  + "; max-age=" + 60*60*24*7;
+    //7 days into milliseconds
+
+    message.innerHTML = "Nice to meet you " + userName + "!";
+    form.style.display = "none";
+    logoutBtn.style.display="inline";
+};
+
+//When the logout button is clicked
+logoutBtn.onclick = function(){
+    //Clear the cookie
+    document.cookie = "user; max-age=0";
+
+    //Reset the page
+    message.innerText = "Welcome"
+    form.style.display = "block"
+    logoutBtn.style.display="none";
+}

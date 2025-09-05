@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="mhButton">Click me</button>
+    <p id="myp"></p>
+
+
+    <script>
+        // 1st select the element/tag where  we want the user to perform the action
+
+        const button = document.getElementById('mhButton');
+        const message = document.getElementById('myp');
+
+        //2nd Write Tag of event - Event Listner -(Type of Event , wirte a fucntion to do task
+
+        button.addEventListener('click',function(){
+            message.innerHTML="Product Added to cart"
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

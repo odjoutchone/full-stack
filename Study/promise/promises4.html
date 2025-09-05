@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function orderPizza(){
+            return new Promise((resolve,reject)=>{
+            let PizzaReady = false;
+
+            setTimeout(()=>{
+           
+                if(PizzaReady){
+                    resolve("Pizza is here")
+                }else{
+                    reject("Pizza delivered failed")
+                }
+
+            },8000);
+
+
+            });
+        }
+        orderPizza()
+        .then(message=>{
+            console.log(message)
+        })
+        .catch(error=>{
+            console.log(error);
+        });
+
+        console.log("waiting for pizza and doing other task");
+    </script>
+</body>
+</html>

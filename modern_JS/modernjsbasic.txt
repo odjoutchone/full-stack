@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Traditonal way:
+
+        function add(a,b){
+            return a+b
+        }
+        console.log(add(2,4));  //ans-6
+
+         //Update version
+        //Arrow Fucntion Symbol : ()=>
+
+        const addArow = (x,y)=>x+y;
+        console.log(addArow(3,3));
+        
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="myForm" style="border: 1px solid black; margin: 10px; padding: 10px;">
+       Email:<input type="text" id="email" ><br><br>
+       <button type="submit">Submit</button>
+    </form>
+
+
+    <script>
+       document.getElementById("myForm").onsubmit = function(event){
+
+        var email = document.getElementById("email").value;
+
+       if(!email.includes('@gmail.com')){
+          alert("please write email in proper format use @gmail.com");
+          event.preventDefault()
+       }
+
+
+       }
+
+
+    </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Rest operator : allows us to take infinite Number of paramter
+        // ...nameofarray
+        // array [we store mutiple data/paramter]
+
+     //numbers= [1,2,3,4,5,6,7,8,9]
+
+        function addNumbers(...numbers){
+            
+            let sum=0
+            for( let num of numbers){
+                sum+=num;
+            }
+            console.log("total Sum " , sum);
+
+        }
+        addNumbers(10,20,30,40,50,60,70,80,90);
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Spred op : it is used to create a clone or duplicate
+        // ... arrayname which you want to make copy
+
+        let arr1 = ['A','B','C'];  
+
+        let arr2 = [3,1,...arr1,4,6];
+
+        console.log(arr2);
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var p="suguna";
+        console.log('This is the name :' +p);
+
+        //template string :  `back tick  ${}` above your Tab button
+        console.log(`This is the name of ${p}`);
+
+        
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Global scope -- Acessible from Anywhere 
+        //local scope  -- Inside a Function and accessed inside function onlu
+        //block scope  -- {  block     }
+
+        let house="This is my whole house"
+        //Global scope
+
+        function enterBedroom(){
+            let bedroom= "This is my Bedroom"
+            //Local scope
+
+
+            if(true){
+               let drawer = "This is a drawer inside the bedroom"
+               //Block scope
+               console.log(house); // Yes
+               console.log(bedroom); // Yes 
+               console.log(drawer);  // Yes
+            }
+
+           // console.log(house); //Yes- global
+           // console.log(bedroom); //Yes- inside the fucntion
+           // console.log(drawer);  //No
+        }
+        enterBedroom();
+       // console.log(house); //Yes- Global
+       // console.log(bedroom);  //No - local scope - call inside function
+        //console.log(drawer); //No- Block scope
+    </script>
+</body>
+</html>

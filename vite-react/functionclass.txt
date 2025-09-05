@@ -1,0 +1,129 @@
+import React from "react";
+
+///Functional Component:
+
+function AddToCartButton(){
+
+        const handleClick =()=>{
+             alert('Item added to cart!')
+        }
+
+   
+    //Structure(HTML) of AddToCart
+    return(
+        <div>
+            <button onClick={handleClick}  style={styles.button} >Add Me</button>
+        </div>
+    );
+
+}
+
+//Outside the function we can add CSS
+const styles = {
+    button:{
+        padding:'10px',
+        backgroundColor:'red',
+        color:'#fff',
+        border:'none',
+        borderRadius:'5px',
+    },
+};
+
+
+
+export default AddToCartButton
+
+
+
+import React from "react";
+import AddToCartButton from "./AddToCartButton";  //imported 
+
+function App(){
+  return(
+    <div>
+      <h1>Welcome to my online website</h1>
+      <AddToCartButton />
+    </div>
+  )
+
+}
+
+export default App;
+
+
+
+
+//CLASS COMPONENT
+import React,{Component} from "react";
+import './UserProfile.css'
+
+class UserProfile extends Component{
+
+           constructor(props){
+            super(props);
+            //It gives you access to your parent component props
+              this.state  = {
+              name:'Vishnu',
+              email:'Vishnu@gmail.com',
+              profilePicture:'https://static.vecteezy.com/system/resources/previews/027/951/137/non_2x/stylish-spectacles-guy-3d-avatar-character-illustrations-png.png'
+              
+            };
+
+           }
+
+           //Method
+           render(){  //display the Output
+            
+            const {name,email,profilePicture} = this.state
+
+            //HTML Structure
+            return(
+                <div className="container">
+                    <img src={profilePicture} alt="Profile" className="image" />
+                    <h2 style={{color:'red'}}>{name}</h2>
+                    <p>{email}</p>
+                </div>
+            )
+
+
+           }
+  
+
+}
+export default UserProfile
+
+
+.container{
+    width: 250px;
+    margin: 50px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.image{
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+
+
+import React from "react";
+import AddToCartButton from "./AddToCartButton";  //imported
+import UserProfile from "./UserProfile"; 
+
+function App(){
+  return(
+    <div>
+      <h1>Welcome to my online website</h1>
+      {/* <AddToCartButton /> */}
+      <UserProfile />
+    </div>
+  )
+
+}
+
+export default App;
